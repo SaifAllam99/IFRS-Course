@@ -1,0 +1,110 @@
+# IFRS Course – handover
+
+## What this is
+A personal IFRS study app for Saif's ACCA DipIFR exam (June 2027), used on his iPad. It is a web app added
+to the Home Screen (a PWA), built the same way as Ink Notes: no outside services, works fully offline, and all
+progress is saved on the iPad only. Saif is not technical: give tap-by-tap steps and ask for screenshots of problems.
+
+History: first built as a Claude artifact (https://claude.ai/artifact/RZ9Rg9XkbuEyqC3QatnuXe); moved to this
+repository on 14 December 2026 so it works offline on the iPad. The artifact is no longer updated.
+
+## Links
+- Repository: https://github.com/SaifAllam99/IFRS-Course (public; only the course is public, never Saif's progress)
+- App address (GitHub Pages, branch `main`, folder `/ (root)`): https://saifallam99.github.io/IFRS-Course/
+- To update the app: change files, run the build and checks below, run `node scripts/stamp.mjs`, commit and push to `main`.
+  Pages redeploys in about a minute; the iPad shows "A new version of the course is ready → Update" the next time the app is opened.
+
+## Folder layout
+```
+index.html                The whole app: HTML, CSS and vanilla JS in one file. No framework, no build step.
+data/course.json          Generated course data. Don't edit by hand: run the build.
+course-src/               Content source:
+  src/*.js                  base content for the 49 standards (framework, assets, liabilities, instruments, groups)
+  lessons/l1.js … l8.js     one lesson per standard, in the teacher's voice; diagrams.js; quizfix.js
+  long.js                   DipIFR Question 1 style long questions with step-by-step workings
+  buildcourse.js            merges everything into data/course.json, with checks
+sw.js                     Offline copy of the app (service worker). Its file list must include every file the app loads.
+manifest.webmanifest, icons/   Home Screen name and icon.
+fonts/                    Figtree, stored locally (was Google Fonts).
+vendor/purify.min.js      DOMPurify 3.5.0, stored locally (was jsDelivr). Cleans the user's own edits to lesson text.
+scripts/stamp.mjs         Puts a fingerprint of the app files into sw.js and the version into index.html.
+scripts/check-long.py     Recomputes every long-question answer.
+tests/                    Playwright (Python) checks.
+```
+
+## Common commands
+```bash
+node course-src/buildcourse.js         # rebuild data/course.json after any content change
+python3 scripts/check-long.py          # check the long-question arithmetic
+python3 -m http.server 8765            # serve locally at http://localhost:8765 (run in the repository folder)
+node scripts/stamp.mjs                 # before every publish
+# tests (run from a scratch folder; they save screenshots in the current folder):
+pip install playwright
+CHROME=/opt/pw-browsers/chromium python3 tests/test4.py   # full regression: onboarding, all 49 lessons, every page, mock, search, settings
+CHROME=/opt/pw-browsers/chromium python3 tests/test5.py   # shuffled answers, quiz resume, highlights, filters, phone menu, keyboard
+CHROME=/opt/pw-browsers/chromium python3 tests/audit.py   # labels, tap targets, overflow; 4 screen sizes, light and dark
+CHROME=/opt/pw-browsers/chromium python3 tests/shot.py    # all 49 diagrams in one PNG
+```
+`CHROME` points the Python Playwright at the browser already installed in Claude's cloud container; leave it out elsewhere.
+
+## Course structure
+9 modules (order set in buildcourse.js): Foundations; Assets; Liabilities, employees and tax; Revenue and foreign
+currency; Financial instruments; Group accounting; Reporting and disclosure; Sustainability (S1, S2);
+Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
+49 standards (38 tagged DipIFR), 256 quiz questions, 54 check-yourself questions, 209 flashcards,
+62 short written questions (question bank) and 3 long questions (Question 1 style).
+
+## How the app works (index.html)
+- **Navigation**
+  - Wide screens (≥ 1000 px: iPad landscape, 13" iPad portrait): a fixed sidebar (`renderSide()`) lists every page:
+    Home, Continue, Course map and the 9 modules with progress, Practice, Exam, Me. Counts show due flashcards and mistakes.
+  - iPad portrait: top bar with labelled tabs (labels from 800 px) and a menu button (☰) that opens the same sidebar as a drawer.
+  - Phones: bottom tab bar, plus the same menu button.
+  - Pages are routed by URL hash: `#home`, `#path`/`#path-mN`, `#cards`, `#review`, `#glossary`, `#mock`, `#long`,
+    `#long-<id>`, `#bank`, `#guide`, `#me`, `#notebook`, `#bookmarks`, `#plan`, `#settings`, `#help`, `#sources`.
+    `#<id>` opens the lesson player, `#<id>-read` the reading view. Search and onboarding are overlays.
+- **Lesson player:** `screens(s)` builds the screen list (intro, sections with the diagram and check-yourself screens,
+  key terms, worked example and solution, exam tips, real examples, one screen per quiz question, summary).
+  Answer options are shuffled by `optsHtml()`; data attributes keep the original index.
+- **Long questions** (`vLong`): scenario, requirements, an answer box, then the workings revealed one step at a time;
+  each step is self-marked (Got it = full marks, Partly = half, Missed = 0). State in `M.lq[id] = {ans, shown, g}`.
+- **State:** each standard has `S[id]` from `blank()`; app-wide data is `M` from `M0()` (days, plan, xp by date, goal,
+  exam date, theme, text size, bookmarks, mocks, lq, lastBackup …).
+- **Saving:** `save()` writes the whole `{S, M}` snapshot to IndexedDB (database `ifrs-course`, store `kv`, key `state`)
+  400 ms after a change, and straight away when the app goes to the background. A second copy goes to localStorage
+  (`ifrs-course-v3`). On start the newer of the two is used. `navigator.storage.persist()` is requested.
+- **Backup:** Settings → Save backup file (share sheet → Save to Files) and Restore from file. Home shows a reminder
+  when there is progress and no backup for 7 days ("Later" hides it for 3 days).
+- **Updates:** `sw.js` caches every file (cache-first). A new `VERSION` (from stamp.mjs) makes iPads download the new
+  files; the app then shows an Update button. Settings shows the app version.
+- **Tutor:** "Ask your tutor" needs Claude (`window.claude`), so it is hidden in this version (`html.noclaude`).
+- Other parts: SVG diagrams in 7 types (`diagram(spec)`); flashcards with 1/3/7/14/30-day intervals and a cap on
+  new cards per day; read aloud with `speechSynthesis`; XP (screen +2, check +5, quiz +10/+2, lesson +50, card +3,
+  mock +10 per correct answer, bank question +8, long-question step +5).
+
+## Content rules
+- Write in your own words; don't copy text from sources.
+- Keep worked-example and long-question arithmetic exact; run `python3 scripts/check-long.py` after any change
+  and add new long questions to it.
+- Step marks in a long question must add up to its total (the build checks this).
+- Every real company example needs `src` and `url`; entries without a URL show as "General illustration".
+- Wrong quiz answers must be believable and about the same length as the right one (no right answer more than
+  1.5× longer than the longest wrong one).
+
+## Tested (14 December 2026)
+In desktop Chromium (Playwright) at iPad and phone sizes: regression tests test4/test5/audit, offline start with
+the network switched off, saving and reloading, backup file, sidebar and drawer on 4 screen sizes, long questions.
+**Not yet tested on a real iPad.**
+
+## Things to check on the real iPad
+- Install from Safari → Share → Add to Home Screen, open once with internet, then try it in Airplane Mode.
+- Settings → Save backup file: does the share sheet appear with "Save to Files"?
+- Progress still there after closing the app from the app switcher.
+
+## Ideas not built yet
+- More long questions: consolidated statement of cash flows, disposal of a subsidiary, step acquisition,
+  associate plus joint venture in one group. Question 1 in the exam is 50 marks.
+- More real company examples from Egypt (EGX-listed companies, FRA-regulated non-bank finance firms).
+- Re-check the DipIFR examinable list and exam format against ACCA's documents for June 2027
+  (the accaglobal.com site could not be reached from Claude's cloud container).
+- Study reminders: a web app can't schedule notifications on iPad reliably; calendar events are the simple option.
