@@ -15,6 +15,8 @@ const MODULES=[
 const FIX=require('./lessons/quizfix.js');
 for(const [k,w] of Object.entries(FIX)){const [id,j]=k.split('#');const q=L[id].quiz[+j];if(!q||w.length!==q.o.length-1)throw 'bad fix '+k;let n=0;q.o=q.o.map((o,i)=>i===q.c?o:w[n++])}
 const REF=Object.assign({},...[1,2,3,4,5,6,7].map(n=>require('./ref/ref'+n+'.js')));
+const LIB=Object.assign({},...[1,2,3,4,5,6,7].filter(n=>fs.existsSync(require('path').join(__dirname,'lib','lib'+n+'.js'))).map(n=>require('./lib/lib'+n+'.js')));
+for(const [id,r] of Object.entries(LIB)){if(!BY[id])throw 'lib for unknown '+id;if(!(r.apply&&r.apply.length))throw 'lib without applications '+id;for(const a of r.apply)if(!a.t||!a.s||!a.w)throw 'lib apply '+id;for(const x of r.more||[])if(!x.h||!x.b)throw 'lib more '+id;REF[id]&&(REF[id].more=r.more||[],REF[id].apply=r.apply)}
 for(const [id,r] of Object.entries(REF)){if(!BY[id])throw 'ref for unknown '+id;if(!(r.at&&r.at.length&&r.secs&&r.secs.length&&r.traps&&r.links))throw 'ref incomplete '+id;for(const [lid] of r.links)if(!BY[lid])throw 'ref '+id+' links unknown '+lid;for(const x of r.secs)if(!x.h||!x.b)throw 'ref sec '+id}
 const used=new Set();const out=[];
 for(const [mid,title,desc,ids] of MODULES){for(const id of ids){

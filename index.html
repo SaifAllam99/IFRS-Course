@@ -298,13 +298,24 @@ mark.lm{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .sdefs dt{font-weight:800;margin-bottom:2px}.sdefs dd{margin:0;font-size:calc(16.5px*var(--ts));line-height:1.5}
 .rules{display:grid;gap:14px}.rules>div,.deep{border:2px solid var(--line);border-radius:18px;padding:4px 18px 8px;background:var(--card)}
 .rules h3,.deep h3{font-size:19px;margin:14px 0 6px}.deep{margin-bottom:14px}
-.std .body table{border-collapse:collapse;font-size:15px;margin:8px 0;width:100%}.std .body td,.std .body th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.std .body table:not(.je):not(.wt){border-collapse:collapse;font-size:15px;margin:8px 0;width:100%}.std .body table:not(.je):not(.wt) :is(td,th){border:1px solid var(--line);padding:6px 8px;text-align:left}
 .traps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .traps li{background:var(--cors);border-radius:14px;padding:12px 16px 12px 44px;position:relative;font-size:calc(17px*var(--ts));line-height:1.5}
 .traps li::before{content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--cor);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .rel a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);font-size:15px}
 .rel a:hover{border-color:var(--sky)}.rel a b{font-size:17px}
+.stoc ol{margin:12px 0 0;padding:10px 0 0 22px;border-top:2px solid var(--line);columns:2 260px;column-gap:20px;font-size:14.5px}.stoc ol li{break-inside:avoid}
+.stoc ol button{background:none;padding:4px 2px;min-height:36px;text-align:left;font-weight:500;color:var(--sky)}.stoc ol button:hover{background:none;text-decoration:underline}
+.deep{scroll-margin-top:90px}
+.case2{border:2px solid var(--line);border-radius:20px;padding:4px 20px 12px;margin-bottom:18px;background:var(--card);scroll-margin-top:90px}
+.case2 h3{display:flex;gap:10px;align-items:center;font-size:19px;margin:16px 0 10px}.case2 .an{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--skys);color:var(--sky);font-size:14px}
+.case2 .facts{background:var(--ambs);border-radius:14px;padding:2px 16px;margin-bottom:10px}
+table.je,table.wt{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;font-variant-numeric:tabular-nums}
+table.je th,table.je td,table.wt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}table.je th{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+table.je td:nth-child(1){width:34px;font-weight:700;color:var(--mute)}table.je td:nth-child(3),table.je td:nth-child(4),table.je th:nth-child(3),table.je th:nth-child(4){text-align:right;width:110px}
+table.wt td.r{text-align:right;white-space:nowrap}table.wt tr.b td{font-weight:800}table.je{background:var(--bg2);border-radius:12px}
+.jn{font-size:14.5px;color:var(--mute);margin:-4px 0 12px}
 .lqlink{display:grid;gap:4px;margin-top:14px}.lqlink a{font-weight:600;display:flex;align-items:center;min-height:44px}
 
 .toast .ta2{margin-left:12px;border:0;background:var(--g);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px}
@@ -826,48 +837,43 @@ function runSearch(q){q=q.trim().toLowerCase();const out=$('#sr');if(q.length<2)
 let libF='all',libQ='',LIDX=null;
 const norm=t=>t.toLowerCase().replace(/\s+/g,' ');
 function buildLib(){LIDX=STD.map(s=>{const r=s.ref;const parts=[
-  ['code',s.code+' '+s.name],['def',s.defs.map(d=>strip(d[0])).join(' · ')],['head',r.secs.map(x=>strip(x.h)).join(' · ')],
+  ['code',s.code+' '+s.name],['def',s.defs.map(d=>strip(d[0])).join(' · ')],['head',[...r.secs,...(r.more||[])].map(x=>strip(x.h)).join(' · ')],
   ['glance',r.at.join(' ')],['obj',strip(s.obj+' '+s.scope)],['defs',s.defs.map(d=>strip(d[0]+': '+d[1])).join(' ')],
   ['body',strip(s.rec+' '+s.meas+' '+s.pres)],['depth',r.secs.map(x=>strip(x.h+'. '+x.b)).join(' ')],['traps',r.traps.join(' ')],
-  ['lesson',s.lesson.map(z=>strip(z.h+'. '+z.b)).join(' ')+' '+strip(s.ex.s+' '+s.ex.w)+' '+s.tips.join(' ')]];
+  ['more',(r.more||[]).map(x=>strip(x.h+'. '+x.b)).join(' ')],['apply',(r.apply||[]).map(x=>strip(x.t+'. '+x.s+' '+x.w)).join(' ')]];
   return {s,code:norm(s.code).replace(/ /g,''),parts:parts.map(([k,t])=>[k,t,norm(t)])}})}
 function libSearch(q){q=norm(q.trim());if(q.length<2)return [];if(!LIDX)buildLib();const qs=q.replace(/ /g,'');
-  const W={code:1000,def:160,head:120,glance:60,obj:40,defs:30,body:20,depth:15,traps:15,lesson:6};
+  const W={code:1000,def:160,head:120,glance:60,obj:40,defs:30,body:20,depth:15,more:15,traps:15,apply:10};
   return LIDX.map(z=>{let sc=0,snip='';if(z.code===qs)sc+=5000;else if(z.code.includes(qs))sc+=1500;
     for(const [k,t,n] of z.parts){const c=n.split(q).length-1;if(!c)continue;sc+=W[k]*Math.min(c,10);if(!snip&&k!=='code'){const at=n.indexOf(q);snip=t.slice(Math.max(0,at-60),at+100).trim()}}
     return {s:z.s,sc,snip}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc)}
 const LIBF=()=>[['all','All',()=>true],['dip','DipIFR exam',s=>s.dip],...C.modules.map(m=>[m.id,m.title,s=>s.module===m.id])];
 function hiQ(t,q){const e=esc(t);if(!q)return e;const qe=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qe,'ig'),m=>`<mark class="lm">${m}</mark>`)}
-function libCard(s,snip,q){const b=best(s.id),stt=status(s.id);return `<a class="libc" href="#std-${s.id}"><span class="lc-top"><b>${esc(s.code)}</b>${s.dip?'<span class="chip s">DipIFR</span>':''}${stt==='done'?'<span class="chip g">Done</span>':''}${b!=null?`<span class="chip ${b>=70?'g':'a'}">${b}%</span>`:''}</span><span class="lc-n">${esc(s.name)}</span><span class="lc-o">${snip?'…'+hiQ(snip,q)+'…':esc(strip(s.obj))}</span></a>`}
+function libCard(s,snip,q){return `<a class="libc" href="#std-${s.id}"><span class="lc-top"><b>${esc(s.code)}</b>${s.dip?'<span class="chip s">DipIFR</span>':''}</span><span class="lc-n">${esc(s.name)}</span><span class="lc-o">${snip?'…'+hiQ(snip,q)+'…':esc(strip(s.obj))}</span></a>`}
 function libResults(){const out=$('#libres');if(!out)return;const f=(LIBF().find(x=>x[0]===libF)||LIBF()[0])[2];
   if(libQ.trim().length>=2){const r=libSearch(libQ).filter(x=>f(x.s));out.innerHTML=r.length?`<p class="muted lcount">${r.length} standard${r.length>1?'s':''} mention “${esc(libQ.trim())}”. Best matches first.</p><div class="libg">${r.map(x=>libCard(x.s,x.snip,libQ.trim())).join('')}</div>`:'<div class="card"><h2>No standard matches</h2><p class="muted" style="margin:0">Try a shorter word, a standard number such as “16”, or a topic such as “impairment”.</p></div>';return}
   out.innerHTML=C.modules.map((m,i)=>{const ids=m.ids.filter(id=>f(BY[id]));if(!ids.length)return '';return `<section class="libm"><h2><span class="mn">${i+1}</span>${esc(m.title)}</h2><div class="libg">${ids.map(id=>libCard(BY[id])).join('')}</div></section>`}).join('')}
 function vLibrary(){
-  $('#main').innerHTML=`${subnav('learn')}<div class="page-h"><h1>Standards library</h1><p class="muted" style="margin:6px 0 0">Every standard in one place, with full study notes: definitions, the rules in detail, common mistakes, worked examples and exam tips.</p></div>
+  $('#main').innerHTML=`${subnav('learn')}<div class="page-h"><h1>Standards library</h1><p class="muted" style="margin:6px 0 0">Every standard explained in full: what it covers, its definitions, each requirement in detail, and worked cases showing how it's applied, with journal entries.</p></div>
   <input class="in" id="libq" type="search" placeholder="Search ${STD.length} standards: a number, a name or any topic" value="${esc(libQ)}" autocomplete="off" style="margin-bottom:14px">
   <div class="filters">${LIBF().map(([k,l,f])=>`<button data-libf="${k}" aria-pressed="${libF===k}">${esc(l)} · ${STD.filter(f).length}</button>`).join('')}</div><div id="libres"></div>`;
   libResults()}
 function vStd(s){
-  curDoc=s.id;const x=st(s.id),r=s.ref,i=STD.indexOf(s),pv=STD[i-1],nx=STD[i+1],b=best(s.id);
-  const lq=(C.long||[]).filter(q=>q.std.includes(s.id));
-  const S=[['glance','At a glance'],['scope','Objective and scope'],['defs','Definitions'],['rules','Recognition, measurement, presentation'],['depth','In depth'],['traps','Common mistakes'],['ex','Worked example'],['tips','Exam tips'],['qs','Practice questions'],['real','In practice'],['links','Related standards'],['notes','Your notes']];
-  $('#main').innerHTML=`<div class="doc std"><div class="page-h"><span class="chip">${esc(MOD[s.module].title)}</span><h1 style="margin-top:10px">${esc(s.code)}: ${esc(s.name)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap">${s.dip?'<span class="chip s">DipIFR exam</span>':'<span class="chip">Not examined in DipIFR</span>'}${b!=null?`<span class="chip ${b>=70?'g':'a'}">Best quiz ${b}%</span>`:''}<span class="chip">${s.mins} min lesson</span></div>
-  <p class="eff"><b>Status and dates.</b> ${s.eff}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#${s.id}">${pctOf(s.id)>0?'Continue':'Start'} lesson and quiz</a><a class="btn ghost" href="#${s.id}-read">Reading view</a></div></div>
-  <nav class="stoc" aria-label="On this page"><b>On this page</b><div>${S.map(([k,l])=>`<button data-goto="sx-${k}">${l}</button>`).join('')}</div></nav>
-  <section id="sx-glance"><h2>At a glance</h2><ul class="glance">${r.at.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  curDoc=s.id;const x=st(s.id),r=s.ref,i=STD.indexOf(s),pv=STD[i-1],nx=STD[i+1];
+  const secs=[...r.secs,...(r.more||[])],ap=r.apply||[];
+  const S=[['glance','Overview'],['scope','Objective and scope'],['defs','Definitions'],['req','The requirements in full'],['apply','How it\'s applied'],['traps','Points often got wrong'],['links','Related standards'],['notes','Your notes']].filter(([k])=>k!=='apply'||ap.length);
+  $('#main').innerHTML=`<div class="doc std"><div class="page-h"><span class="chip">${esc(MOD[s.module].title)}</span><h1 style="margin-top:10px">${esc(s.code)}: ${esc(s.name)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap">${s.dip?'<span class="chip s">In the DipIFR syllabus</span>':'<span class="chip">Outside the DipIFR syllabus</span>'}</div>
+  <p class="eff"><b>Status and dates.</b> ${s.eff}</p></div>
+  <nav class="stoc" aria-label="On this page"><b>On this page</b><div>${S.map(([k,l])=>`<button data-goto="sx-${k}">${l}</button>`).join('')}</div>
+  <ol>${secs.map((z,j)=>`<li><button data-goto="sx-r${j}">${strip(z.h)}</button></li>`).join('')}${ap.map((z,j)=>`<li><button data-goto="sx-a${j}">Applied: ${strip(z.t)}</button></li>`).join('')}</ol></nav>
+  <section id="sx-glance"><h2>Overview</h2><ul class="glance">${r.at.map(t=>`<li>${t}</li>`).join('')}</ul></section>
   <section id="sx-scope"><h2>Objective and scope</h2><div class="body"><p><b>Objective.</b> ${s.obj}</p>${s.scope}</div></section>
   <section id="sx-defs"><h2>Definitions</h2><dl class="sdefs">${s.defs.map(([a,d])=>`<div><dt>${a}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
-  <section id="sx-rules"><h2>Recognition, measurement, presentation</h2><div class="rules"><div><h3>Recognition</h3><div class="body">${s.rec}</div></div><div><h3>Measurement</h3><div class="body">${s.meas}</div></div><div><h3>Presentation and disclosure</h3><div class="body">${s.pres}</div></div></div></section>
-  <section id="sx-depth"><h2>In depth</h2>${r.secs.map(z=>`<div class="deep"><h3>${z.h}</h3><div class="body">${z.b}</div></div>`).join('')}</section>
-  <section id="sx-traps"><h2>Common mistakes</h2><ul class="traps">${r.traps.map(t=>`<li>${t}</li>`).join('')}</ul></section>
-  <section id="sx-ex"><h2>Worked example: ${s.ex.t}</h2><div class="scen body" style="font-size:17px">${s.ex.s}</div><div class="body">${s.ex.w}</div></section>
-  <section id="sx-tips"><h2>Exam tips</h2><ul class="tiplist">${s.tips.map(t=>`<li><span>${t}</span></li>`).join('')}</ul></section>
-  <section id="sx-qs"><h2>Practice questions</h2><p class="muted">Write your answer first, then compare. Self-mark these in the <a href="#bank">Question bank</a>, or take the <a href="#${s.id}">lesson quiz</a> (${s.quiz.length} questions).</p>${s.qs.map((q,j)=>`<div class="pq"><p><b>Q${j+1}.</b> ${esc(q.q)}</p><button class="btn ghost sm" data-rv="q${j}">Show model answer</button><div class="a" id="rvq${j}" hidden>${esc(q.a)}</div></div>`).join('')}
-   ${lq.length?`<div class="card lqlink"><b>Long exam questions that use ${esc(s.code)}</b>${lq.map(q=>`<a href="#long-${q.id}">${esc(q.title)} <span class="muted">· ${q.marks} marks</span></a>`).join('')}</div>`:''}</section>
-  <section id="sx-real"><h2>In practice</h2>${s.real.map(z=>`<div class="case"><b>${z.url?z.co:'General illustration'}</b><p style="margin:0 0 8px">${z.txt}</p>${z.url?`<a href="${z.url}">Source: ${z.src}</a>`:''}</div>`).join('')}</section>
+  <section id="sx-req"><h2>The requirements in full</h2>${secs.map((z,j)=>`<div class="deep" id="sx-r${j}"><h3>${z.h}</h3><div class="body">${z.b}</div></div>`).join('')}</section>
+  ${ap.length?`<section id="sx-apply"><h2>How it's applied</h2><p class="muted">Worked cases showing each step and the journal entries.</p>${ap.map((z,j)=>`<div class="case2" id="sx-a${j}"><h3><span class="an">${j+1}</span>${z.t}</h3><div class="facts body">${z.s}</div><div class="body">${z.w}</div></div>`).join('')}</section>`:''}
+  <section id="sx-traps"><h2>Points often got wrong</h2><ul class="traps">${r.traps.map(t=>`<li>${t}</li>`).join('')}</ul></section>
   <section id="sx-links"><h2>Related standards</h2><div class="rel">${r.links.map(([id,why])=>`<a href="#std-${id}"><b>${esc(BY[id].code)}</b><span class="muted">${esc(BY[id].name)}</span><span>${why}</span></a>`).join('')}</div></section>
-  <section id="sx-notes"><h2>Your notes</h2><p class="muted">Shared with this standard's lesson and reading view.</p><textarea class="ta" id="rta" aria-label="Your notes for this standard" placeholder="Your own summary, mnemonics, links to your class notes…"></textarea></section>
+  <section id="sx-notes"><h2>Your notes</h2><textarea class="ta" id="rta" aria-label="Your notes for this standard" placeholder="Your own summary, mnemonics, links to your class notes…"></textarea></section>
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${pv?`<a class="btn ghost" href="#std-${pv.id}">${ic('back')} ${esc(pv.code)}</a>`:'<span></span>'}<a class="btn ghost" href="#library">All standards</a>${nx?`<a class="btn ghost" href="#std-${nx.id}">${esc(nx.code)} ${ic('fwd')}</a>`:'<span></span>'}</div></div>`;
   $('#rta').value=x.notes||'';
 }
