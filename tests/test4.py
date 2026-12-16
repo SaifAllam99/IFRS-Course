@@ -89,11 +89,38 @@ async def main():
             await pg.click('[data-export]')
         d=await dl.value;bk=open(await d.path()).read();print('backup file',d.suggested_filename,len(bk))
         await pg.goto(U+'#long-lq2');await pg.wait_for_timeout(300);await pg.click('[data-lqall]');await pg.wait_for_timeout(300);print('long q steps',await pg.locator('.lqstep').count())
+        # standards library
+        await pg.goto(U+'#library');await pg.wait_for_timeout(300);print('library cards',await pg.locator('.libc').count(),'back' if await pg.locator('.backb').count() else 'brand',await pg.evaluate("(document.querySelector('[data-sec][aria-current]')||{}).dataset?.sec"))
+        await pg.screenshot(path='w_library.png')
+        await pg.click('[data-libf="dip"]');await pg.wait_for_timeout(150);print('dip cards',await pg.locator('.libc').count())
+        await pg.click('[data-libf="all"]');await pg.fill('#libq','16');await pg.wait_for_timeout(300);print('search 16 ->',await pg.evaluate("[...document.querySelectorAll('.libc .lc-top b')].slice(0,3).map(b=>b.textContent)"))
+        await pg.fill('#libq','ias 36');await pg.wait_for_timeout(300);print('search ias 36 ->',await pg.evaluate("document.querySelector('.libc .lc-top b').textContent"))
+        await pg.fill('#libq','deferred tax');await pg.wait_for_timeout(300);print('search deferred tax ->',await pg.evaluate("[...document.querySelectorAll('.libc .lc-top b')].slice(0,3).map(b=>b.textContent)"),await pg.locator('mark.lm').count())
+        await pg.fill('#libq','zzqx');await pg.wait_for_timeout(300);print('no match',await pg.locator('#libres h2').inner_text())
+        await pg.fill('#libq','');await pg.wait_for_timeout(300)
+        await pg.click('.libc >> nth=8');await pg.wait_for_timeout(300);print('opened',await pg.evaluate('location.hash'))
+        ids=await pg.evaluate("fetch('data/course.json').then(r=>r.json()).then(c=>c.standards.map(s=>s.id))")
+        sb=[]
+        for i in ids:
+            await pg.goto(U+'#std-'+i);await pg.wait_for_timeout(40)
+            n=await pg.locator('.std section').count()
+            if n!=12: sb.append((i,n))
+        print('std pages bad',sb)
+        await pg.goto(U+'#std-ias36');await pg.wait_for_timeout(300);await pg.screenshot(path='w_std.png')
+        await pg.click('[data-goto="sx-traps"]');await pg.wait_for_timeout(500);print('toc scroll',await pg.evaluate('scrollY')>500)
+        await pg.click('[data-rv="q0"]');print('answer shown',await pg.locator('#rvq0').is_visible())
+        await pg.fill('#rta','my ias36 note');await pg.wait_for_timeout(600)
+        await pg.goto(U+'#ias36-read');await pg.wait_for_timeout(300);print('note shared',await pg.input_value('#rta'))
+        await pg.goto(U+'#std-ias36');await pg.wait_for_timeout(200);print('back from std ->',await pg.get_attribute('.backb','href'))
+        await pg.click('.rel a >> nth=0');await pg.wait_for_timeout(300);print('related ->',await pg.evaluate('location.hash'))
+        await pg.goto(U+'#std-ifrs3');await pg.wait_for_timeout(200);print('long links ifrs3',await pg.locator('.lqlink a').count())
+        await pg.goto(U+'#home');await pg.keyboard.press('/');await pg.wait_for_timeout(200);await pg.fill('#sq','ifrs 9');await pg.wait_for_timeout(200);print('search std group',await pg.locator('#sr h3').first.inner_text(),await pg.locator('#sr a').first.get_attribute('href'))
+        await pg.keyboard.press('Escape')
         await pg.goto(U+'#me');await pg.wait_for_timeout(300);print('badges on',await pg.locator('.bdg.on').count())
         # tablet portrait & phone
         for name,vp in [('por',{'width':820,'height':1180}),('ph',{'width':390,'height':844})]:
             q=await ctx.new_page();await q.set_viewport_size(vp);q.on('pageerror',lambda e:errs.append(str(e)))
-            for v in ['home','path','mock','me','glossary','ifrs15']:
+            for v in ['home','path','mock','me','glossary','ifrs15','library','std-ifrs9','std-cf']:
                 await q.goto(U+'#'+v);await q.wait_for_timeout(500);await q.screenshot(path=f'w_{name}_{v}.png')
                 sw=await q.evaluate('document.documentElement.scrollWidth')
                 if sw>vp['width']:print('OVERFLOW',name,v,sw)

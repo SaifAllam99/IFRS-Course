@@ -14,12 +14,14 @@ const MODULES=[
  ['m9','Specialist standards','Insurance, pension plans and rate-regulated activities.',['ifrs17','ias26','ifrs14','ifrs20']]];
 const FIX=require('./lessons/quizfix.js');
 for(const [k,w] of Object.entries(FIX)){const [id,j]=k.split('#');const q=L[id].quiz[+j];if(!q||w.length!==q.o.length-1)throw 'bad fix '+k;let n=0;q.o=q.o.map((o,i)=>i===q.c?o:w[n++])}
+const REF=Object.assign({},...[1,2,3,4,5,6,7].map(n=>require('./ref/ref'+n+'.js')));
+for(const [id,r] of Object.entries(REF)){if(!BY[id])throw 'ref for unknown '+id;if(!(r.at&&r.at.length&&r.secs&&r.secs.length&&r.traps&&r.links))throw 'ref incomplete '+id;for(const [lid] of r.links)if(!BY[lid])throw 'ref '+id+' links unknown '+lid;for(const x of r.secs)if(!x.h||!x.b)throw 'ref sec '+id}
 const used=new Set();const out=[];
 for(const [mid,title,desc,ids] of MODULES){for(const id of ids){
   const s=BY[id],l=L[id];if(!s)throw 'no base '+id;if(!l)throw 'no lesson '+id;used.add(id);
   l.quiz.forEach((q,i)=>{if(!(q.c>=0&&q.c<q.o.length))throw id+' quiz '+i});
   const words=(l.lesson.map(x=>x.b).join(' ')+s.ex.s+s.ex.w).replace(/<[^>]+>/g,' ').split(/\s+/).length;
-  if(!DG[id])throw 'no diagram '+id;out.push({...s,dg:DG[id],module:mid,lesson:l.lesson,quiz:l.quiz,mins:Math.max(4,Math.round(words/180))});
+  if(!DG[id])throw 'no diagram '+id;if(!REF[id])throw 'no ref '+id;out.push({...s,ref:REF[id],dg:DG[id],module:mid,lesson:l.lesson,quiz:l.quiz,mins:Math.max(4,Math.round(words/180))});
 }}
 for(const s of base)if(!used.has(s.id))throw 'unused '+s.id;
 const LONG=require('./long.js');

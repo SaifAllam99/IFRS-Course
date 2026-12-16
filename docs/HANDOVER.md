@@ -21,6 +21,7 @@ data/course.json          Generated course data. Don't edit by hand: run the bui
 course-src/               Content source:
   src/*.js                  base content for the 49 standards (framework, assets, liabilities, instruments, groups)
   lessons/l1.js … l8.js     one lesson per standard, in the teacher's voice; diagrams.js; quizfix.js
+  ref/ref1.js … ref7.js     in-depth notes for the Standards library, one entry per standard
   long.js                   DipIFR Question 1 style long questions with step-by-step workings
   buildcourse.js            merges everything into data/course.json, with checks
 sw.js                     Offline copy of the app (service worker). Its file list must include every file the app loads.
@@ -61,11 +62,19 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
   - iPad portrait: top bar with labelled tabs (labels from 800 px) and a menu button (☰) that opens the same sidebar as a drawer.
   - Phones: bottom tab bar, plus the same menu button.
   - Pages are routed by URL hash: `#home`, `#path`/`#path-mN`, `#cards`, `#review`, `#glossary`, `#mock`, `#long`,
-    `#long-<id>`, `#bank`, `#guide`, `#me`, `#notebook`, `#bookmarks`, `#plan`, `#settings`, `#help`, `#sources`.
+    `#long-<id>`, `#library`, `#std-<id>`, `#bank`, `#guide`, `#me`, `#notebook`, `#bookmarks`, `#plan`, `#settings`, `#help`, `#sources`.
     `#<id>` opens the lesson player, `#<id>-read` the reading view. Search and onboarding are overlays.
 - **Lesson player:** `screens(s)` builds the screen list (intro, sections with the diagram and check-yourself screens,
   key terms, worked example and solution, exam tips, real examples, one screen per quiz question, summary).
   Answer options are shuffled by `optsHtml()`; data attributes keep the original index.
+- **Standards library** (`#library`, `vLibrary`): all 49 standards as cards, grouped by module, with filters
+  (All, DipIFR exam, each module) and a search box. `libSearch(q)` ranks matches: the code ("16", "ias 36") first,
+  then definition terms, section headings, then any text in the notes and lesson. Also used by the main Search
+  (group "Standards library"). Reached from the sidebar (Learn), the Learn sub-tabs and the reading view ("Full notes").
+- **Standard page** (`#std-<id>`, `vStd`): header with dates/status, "On this page" buttons, then At a glance, Objective
+  and scope, Definitions, Recognition/measurement/presentation, In depth, Common mistakes, Worked example, Exam tips,
+  Practice questions (with links to long questions that use the standard), In practice, Related standards, Your notes
+  (the same notes as the lesson). Content comes from the base course data plus `s.ref`.
 - **Long questions** (`vLong`): scenario, requirements, an answer box, then the workings revealed one step at a time;
   each step is self-marked (Got it = full marks, Partly = half, Missed = 0). State in `M.lq[id] = {ans, shown, g}`.
 - **State:** each standard has `S[id]` from `blank()`; app-wide data is `M` from `M0()` (days, plan, xp by date, goal,
@@ -83,6 +92,9 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
   mock +10 per correct answer, bank question +8, long-question step +5).
 
 ## Content rules
+- Library notes (`course-src/ref/refN.js`): `id: {at:[...], secs:[{h, b(html)}], traps:[...], links:[[id,'why'],...]}`.
+  The build fails if a standard has no entry or a link points to an unknown id. IFRS 20 (May 2026) and the
+  IFRS for SMEs third edition are new: keep their notes general and check them against the final texts.
 - Write in your own words; don't copy text from sources.
 - Keep worked-example and long-question arithmetic exact; run `python3 scripts/check-long.py` after any change
   and add new long questions to it.
@@ -91,9 +103,9 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
 - Wrong quiz answers must be believable and about the same length as the right one (no right answer more than
   1.5× longer than the longest wrong one).
 
-## Tested (14 December 2026)
+## Tested (16 December 2026)
 In desktop Chromium (Playwright) at iPad and phone sizes: regression tests test4/test5/audit, offline start with
-the network switched off, saving and reloading, backup file, sidebar and drawer on 4 screen sizes, long questions.
+the network switched off, saving and reloading, backup file, sidebar and drawer on 4 screen sizes, long questions, Standards library search and all 49 standard pages.
 **Not yet tested on a real iPad.**
 
 ## Things to check on the real iPad

@@ -1,7 +1,7 @@
 import asyncio,json
 from playwright.async_api import async_playwright
 U='http://localhost:8765/index.html'
-PAGES=['home','path','cards','review','glossary','mock','bank','guide','me','notebook','bookmarks','plan','settings','help','sources','ias16-read','ifrs15','long','long-lq1','long-lq3']
+PAGES=['home','path','cards','review','glossary','mock','bank','guide','me','notebook','bookmarks','plan','settings','help','sources','ias16-read','ifrs15','long','long-lq1','long-lq3','library','std-ias16','std-ifrs10','std-s2']
 JS="""()=>{const out={noname:[],small:[],overflowEls:[]};
 for(const el of document.querySelectorAll('button,a[href],input,select,textarea')){const r=el.getBoundingClientRect();if(!r.width||getComputedStyle(el).visibility==='hidden')continue;
  const nm=(el.getAttribute('aria-label')||el.textContent||el.placeholder||el.title||'').trim();if(!nm&&!el.labels?.length)out.noname.push(el.outerHTML.slice(0,80));

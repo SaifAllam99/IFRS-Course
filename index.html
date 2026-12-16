@@ -275,6 +275,38 @@ textarea.ta{min-height:220px}
 .selbtn{position:absolute;z-index:90;display:flex;gap:4px;background:var(--ink);border-radius:14px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .selbtn button{min-height:42px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--bg);font-weight:700;font-size:14.5px}
 html.noclaude [data-ask]{display:none!important}
+/* standards library */
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.libm{margin-bottom:28px}.libm h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 12px}
+.libm .mn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gs);color:var(--gd);font-size:15px}
+.libc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.libc:hover,.libc:focus-visible{border-color:var(--sky);transform:translateY(-2px)}
+.lc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lc-top b{font-size:18px;margin-right:auto}
+.lc-n{font-weight:700;font-size:16px;line-height:1.3}
+.lc-o{font-size:14.5px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+mark.lm{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.lcount{margin:0 0 12px}
+.std section{scroll-margin-top:90px}
+.std .eff{font-size:15.5px;color:var(--mute);margin:14px 0 0;line-height:1.5}
+.stoc{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 30px;background:var(--bg2)}
+.stoc b{display:block;font-size:13px;color:var(--mute);letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.stoc div{display:flex;flex-wrap:wrap;gap:6px}
+.stoc button{font:inherit;font-size:14.5px;font-weight:600;border:0;background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:44px;cursor:pointer}
+.stoc button:hover{background:var(--skys)}
+.glance{margin:0;padding:16px 18px 16px 38px;background:var(--gs);border-radius:18px;display:grid;gap:8px;font-size:calc(17.5px*var(--ts));line-height:1.5}
+.sdefs{margin:0;display:grid;gap:10px}.sdefs div{border-left:4px solid var(--sky);background:var(--card);border-radius:0 14px 14px 0;padding:10px 14px}
+.sdefs dt{font-weight:800;margin-bottom:2px}.sdefs dd{margin:0;font-size:calc(16.5px*var(--ts));line-height:1.5}
+.rules{display:grid;gap:14px}.rules>div,.deep{border:2px solid var(--line);border-radius:18px;padding:4px 18px 8px;background:var(--card)}
+.rules h3,.deep h3{font-size:19px;margin:14px 0 6px}.deep{margin-bottom:14px}
+.std .body table{border-collapse:collapse;font-size:15px;margin:8px 0;width:100%}.std .body td,.std .body th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.traps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.traps li{background:var(--cors);border-radius:14px;padding:12px 16px 12px 44px;position:relative;font-size:calc(17px*var(--ts));line-height:1.5}
+.traps li::before{content:"!";position:absolute;left:14px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--cor);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rel a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);font-size:15px}
+.rel a:hover{border-color:var(--sky)}.rel a b{font-size:17px}
+.lqlink{display:grid;gap:4px;margin-top:14px}.lqlink a{font-weight:600;display:flex;align-items:center;min-height:44px}
+
 .toast .ta2{margin-left:12px;border:0;background:var(--g);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px}
 .bkbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ambs);border:2px solid color-mix(in srgb,var(--amb) 40%,transparent);border-radius:18px;padding:14px 18px;margin:0 0 18px}.bkbar p{margin:0;flex:1 1 260px;font-size:15px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;z-index:95;animation:pop .25s both;max-width:90vw}
@@ -384,7 +416,7 @@ const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dl=d=>DOW[d.getDay()]+' '+d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'});
-const P={menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',side:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/>',long:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',learn:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',practice:'<rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v10.5"/>',exam:'<path d="M9 4h6M9 4a2 2 0 0 0-2 2h10a2 2 0 0 0-2-2M7 6H5v15h14V6h-2"/><path d="M9 12l2 2 4-4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+const P={lib:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.5l3.8-1 3.2 14.6-3.8 1z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',side:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/>',long:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',learn:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',practice:'<rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v10.5"/>',exam:'<path d="M9 4h6M9 4a2 2 0 0 0-2 2h10a2 2 0 0 0-2-2M7 6H5v15h14V6h-2"/><path d="M9 12l2 2 4-4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 flame:'<path d="M12 2.5c1.2 3.4 5.5 5.3 5.5 10.6A5.5 5.5 0 0 1 6.5 13c0-2.3 1.1-3.9 2.3-5 .3 1.7 1.1 2.8 2.3 2.8 0-3.3-1-5.4.9-8.3z" fill="currentColor" stroke="none"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',note:'<path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',replay:'<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4"/>',
 search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',bm:'<path d="M6 3h12v18l-6-4-6 4z"/>',bmf:'<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>',
 cards:'<rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v10.5"/>',review:'<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4h4"/><path d="M12 8v4l3 2"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -485,7 +517,7 @@ const blank=()=>({status:'new',pos:0,max:0,checks:{},quiz:null,hl:[],notes:'',ed
 const st=id=>S[id]||(S[id]=blank());
 let db=null,uid=null;const tm={},busy={},again={};
 /* Saving: everything lives on this device, in IndexedDB (main copy) and localStorage (second copy). */
-const APP_VERSION='2026-12-14 · 1b343e69ba';
+const APP_VERSION='2026-12-16 · 7e5607b0b3';
 const IDB={db:null,
   open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open('ifrs-course',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}}))},
   async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
@@ -558,17 +590,17 @@ function applyPrefs(){const r=document.documentElement;r.classList.toggle('t-dar
 
 /* ================= nav ================= */
 const SECTIONS=[['home','Home','home'],['learn','Learn','path'],['practice','Practice','cards'],['exam','Exam','mock'],['me','Me','me']];
-const SECTION_OF={home:'home',path:'learn',cards:'practice',review:'practice',glossary:'practice',mock:'exam',long:'exam',bank:'exam',guide:'exam',me:'me',notebook:'me',bookmarks:'me',plan:'me',settings:'me',sources:'me',help:'me'};
+const SECTION_OF={home:'home',path:'learn',library:'learn',cards:'practice',review:'practice',glossary:'practice',mock:'exam',long:'exam',bank:'exam',guide:'exam',me:'me',notebook:'me',bookmarks:'me',plan:'me',settings:'me',sources:'me',help:'me'};
 const ROOTS=['home','path','cards','mock','me'];
-const SUBS={practice:[['cards','Flashcards'],['review','Mistakes'],['glossary','Glossary']],exam:[['mock','Mock exam'],['long','Long questions'],['bank','Question bank'],['guide','Exam guide']]};
+const SUBS={learn:[['path','Course map'],['library','Standards library']],practice:[['cards','Flashcards'],['review','Mistakes'],['glossary','Glossary']],exam:[['mock','Mock exam'],['long','Long questions'],['bank','Question bank'],['guide','Exam guide']]};
 $('#seg').innerHTML=SECTIONS.map(([k,l,r])=>`<a href="#${r}" data-sec="${k}">${ic(k)}<span>${l}</span></a>`).join('');
 $('#searchBtn').innerHTML=ic('search');
 function renderPills(){if(C&&!PL)renderSide();const n=streak();$('#pills').innerHTML=`<span class="f ${n?'':'off'}">${ic('flame')}${n}</span><span class="x">${ic('bolt')}${xpToday()}</span>`;$('#pills').title=`${n} day streak · ${xpToday()} XP today`}
 function setHeader(h){
-  const base=h.replace(/-read$/,'');const sec=BY[base]?'learn':h.startsWith('path')?'learn':h.startsWith('long')?'exam':(SECTION_OF[h]||'home');
+  const base=h.replace(/-read$/,'');const sec=BY[base]||h.startsWith('std-')?'learn':h.startsWith('path')?'learn':h.startsWith('long')?'exam':(SECTION_OF[h]||'home');
   $$('[data-sec]').forEach(a=>a.dataset.sec===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const isRoot=ROOTS.includes(h)||h.startsWith('path')||SUBS.practice.some(x=>x[0]===h)||SUBS.exam.some(x=>x[0]===h);
-  const backTo=h.endsWith('-read')?'#path-'+BY[base].module:h.startsWith('long-')?'#long':sec==='me'?'#me':'#home';
+  const isRoot=ROOTS.includes(h)||h==='library'||h.startsWith('path')||SUBS.practice.some(x=>x[0]===h)||SUBS.exam.some(x=>x[0]===h);
+  const backTo=h.endsWith('-read')?'#path-'+BY[base].module:h.startsWith('std-')?'#library':h.startsWith('long-')?'#long':sec==='me'?'#me':'#home';
   $('#tleft').innerHTML=`<button class="hb menub" data-menu aria-label="Menu" title="Menu">${ic('menu')}</button>`+(isRoot?`<a class="brand" href="#home"><span class="logo">IF</span><span>IFRS Course</span></a>`:`<a class="backb" href="${backTo}">${ic('back')}<span>Back</span></a>`);
   renderSide(h);
 }
@@ -582,7 +614,7 @@ function renderSide(h){h=h??(location.hash.slice(1)||'home');const el=$('#side')
   <button class="ssearch" data-sidesearch>${ic('search')}<span>Search</span><kbd>/</kbd></button>
   ${it('home','home','Home')}
   ${nx?`<a class="cont" href="#${nx.id}"><small>${pctOf(nx.id)>0?'Continue':'Up next'}</small><b>${esc(nx.code)}</b> <span class="muted" style="font-size:14px">${esc(nx.name)}</span></a>`:''}
-  <h4>Learn</h4>${it('path','learn','Course map')}
+  <h4>Learn</h4>${it('path','learn','Course map')}<a class="si" href="#library" ${h==='library'||h.startsWith('std-')?'aria-current="page"':''}>${ic('lib')}<span>Standards library</span><span class="n">${STD.length}</span></a>
   ${C.modules.map((m,i)=>{const d=m.ids.filter(id=>status(id)==='done').length;return `<a class="si sm ${d===m.ids.length?'done':''}" href="#path-${m.id}" ${curMod===m.id?'aria-current="page"':''}><span class="mn">${i+1}</span><span>${esc(m.title)}</span><span class="n">${d}/${m.ids.length}</span></a>`}).join('')}
   <h4>Practice</h4>${it('cards','cards','Flashcards',due,0)}${it('review','review','Mistakes',mist,1)}${it('glossary','book','Glossary')}
   <h4>Exam</h4>${it('mock','exam','Mock exam')}<a class="si" href="#long" ${h==='long'||h.startsWith('long-')?'aria-current="page"':''}>${ic('long')}<span>Long questions</span></a>${it('bank','pen','Question bank')}${it('guide','compass','Exam guide')}
@@ -634,7 +666,7 @@ const PF={all:['All lessons',()=>true],dip:['DipIFR exam',s=>s.dip],todo:['Not f
 function upNext(){let cur=BY[M.last];if(!cur||status(cur.id)==='done'){const nx=planList()[0];cur=nx?nx.items[0]:STD.find(s=>status(s.id)!=='done')}return cur}
 function vPath(focus){
   const sm=innerWidth<700;const fm=PF[pathF][1];const un=upNext();
-  $('#main').innerHTML=`<div class="path-h"><div><h1>Learn</h1><p class="muted" style="margin:6px 0 0">${STD.length} lessons in nine modules, from the foundations to group accounting.</p></div><div class="legend"><span><i style="background:var(--g)"></i>Finished</span><span><i style="background:var(--amb)"></i>In progress</span><span><i style="background:var(--sky)"></i>DipIFR exam</span></div></div>
+  $('#main').innerHTML=`${subnav('learn')}<div class="path-h"><div><h1>Learn</h1><p class="muted" style="margin:6px 0 0">${STD.length} lessons in nine modules, from the foundations to group accounting.</p></div><div class="legend"><span><i style="background:var(--g)"></i>Finished</span><span><i style="background:var(--amb)"></i>In progress</span><span><i style="background:var(--sky)"></i>DipIFR exam</span></div></div>
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 4px"><div class="filters" style="margin:0">${Object.entries(PF).map(([k,[l,f]])=>`<button data-pf="${k}" aria-pressed="${pathF===k}">${l} · ${STD.filter(f).length}</button>`).join('')}</div>${un?`<a class="btn sm" href="#${un.id}">${status(un.id)==='progress'?'Continue':'Start'} ${esc(un.code)}</a>`:''}</div>
   <div class="mods">${C.modules.map((m,k)=>{const ids=m.ids.filter(id=>fm(BY[id]));if(!ids.length)return '';const p=Math.round(m.ids.reduce((a,id)=>a+pctOf(id),0)/m.ids.length);
     const X=sm?[14,28,42,28]:[28,50,72,50],sp=118,H=ids.length*sp;const pts=ids.map((_,j)=>[X[j%4],j*sp+50]);
@@ -782,16 +814,68 @@ function buildIdx(){IDX=STD.map(s=>({s,nm:(s.code+' '+s.name).toLowerCase(),hd:s
 function searchSheet(){sheet(`<div class="sh"><h2>Search</h2><button class="icon" data-closesheet aria-label="Close">${ic('x')}</button></div><input class="in" id="sq" type="search" placeholder="Search lessons, terms, your notes…" autocomplete="off"><div class="sres" id="sr"><p class="muted" style="font-size:14.5px">Try "goodwill", "IFRS 9", "deferred tax" or "provision".</p></div>`,'top');setTimeout(()=>$('#sq').focus(),60)}
 function runSearch(q){q=q.trim().toLowerCase();const out=$('#sr');if(q.length<2){out.innerHTML='';return}if(!IDX)buildIdx();
   const les=IDX.filter(z=>z.t.includes(q)).map(z=>{const hits=z.t.split(q).length-1;const sc=(z.nm.includes(q)?1000:0)+(z.hd.includes(q)?200:0)+(z.df.includes(q)?120:0)+Math.min(hits,40)*5;const at=z.t.indexOf(q);return {s:z.s,sc,snip:z.t.slice(Math.max(0,at-50),at+90)}}).sort((a,b)=>b.sc-a.sc).slice(0,8);
+  const sl=libSearch(q).slice(0,4);
   const gl=GLOSS.filter(g=>g.term.toLowerCase().includes(q)).slice(0,6);
   const nt=STD.filter(s=>(st(s.id).notes||'').toLowerCase().includes(q)||st(s.id).hl.some(h=>h.t.toLowerCase().includes(q))).slice(0,5);
-  out.innerHTML=(les.length?`<h3>LESSONS</h3>${les.map(r=>`<a href="#${r.s.id}" data-closesheet><b>${esc(r.s.code)} · ${esc(r.s.name)}</b><span>…${esc(r.snip)}…</span></a>`).join('')}`:'')+
+  out.innerHTML=(sl.length?`<h3>STANDARDS LIBRARY</h3>${sl.map(r=>`<a href="#std-${r.s.id}" data-closesheet><b>${esc(r.s.code)} · ${esc(r.s.name)}</b><span>${r.snip?'…'+esc(r.snip)+'…':esc(strip(r.s.obj))}</span></a>`).join('')}`:'')+(les.length?`<h3>LESSONS</h3>${les.map(r=>`<a href="#${r.s.id}" data-closesheet><b>${esc(r.s.code)} · ${esc(r.s.name)}</b><span>…${esc(r.snip)}…</span></a>`).join('')}`:'')+
    (gl.length?`<h3>GLOSSARY</h3>${gl.map(g=>`<a href="#glossary" data-gterm="${esc(g.term)}"><b>${g.term}</b><span>${strip(g.def)} (${esc(g.s.code)})</span></a>`).join('')}`:'')+
    (nt.length?`<h3>YOUR NOTES AND HIGHLIGHTS</h3>${nt.map(s=>`<a href="#${s.id}-read" data-closesheet><b>${esc(s.code)} · ${esc(s.name)}</b><span>${esc((st(s.id).notes||st(s.id).hl.map(h=>h.t).join(' · ')).slice(0,140))}</span></a>`).join('')}`:'')||'<p class="muted">No results. Try a shorter word.</p>'}
+
+
+/* ================= standards library ================= */
+let libF='all',libQ='',LIDX=null;
+const norm=t=>t.toLowerCase().replace(/\s+/g,' ');
+function buildLib(){LIDX=STD.map(s=>{const r=s.ref;const parts=[
+  ['code',s.code+' '+s.name],['def',s.defs.map(d=>strip(d[0])).join(' · ')],['head',r.secs.map(x=>strip(x.h)).join(' · ')],
+  ['glance',r.at.join(' ')],['obj',strip(s.obj+' '+s.scope)],['defs',s.defs.map(d=>strip(d[0]+': '+d[1])).join(' ')],
+  ['body',strip(s.rec+' '+s.meas+' '+s.pres)],['depth',r.secs.map(x=>strip(x.h+'. '+x.b)).join(' ')],['traps',r.traps.join(' ')],
+  ['lesson',s.lesson.map(z=>strip(z.h+'. '+z.b)).join(' ')+' '+strip(s.ex.s+' '+s.ex.w)+' '+s.tips.join(' ')]];
+  return {s,code:norm(s.code).replace(/ /g,''),parts:parts.map(([k,t])=>[k,t,norm(t)])}})}
+function libSearch(q){q=norm(q.trim());if(q.length<2)return [];if(!LIDX)buildLib();const qs=q.replace(/ /g,'');
+  const W={code:1000,def:160,head:120,glance:60,obj:40,defs:30,body:20,depth:15,traps:15,lesson:6};
+  return LIDX.map(z=>{let sc=0,snip='';if(z.code===qs)sc+=5000;else if(z.code.includes(qs))sc+=1500;
+    for(const [k,t,n] of z.parts){const c=n.split(q).length-1;if(!c)continue;sc+=W[k]*Math.min(c,10);if(!snip&&k!=='code'){const at=n.indexOf(q);snip=t.slice(Math.max(0,at-60),at+100).trim()}}
+    return {s:z.s,sc,snip}}).filter(r=>r.sc>0).sort((a,b)=>b.sc-a.sc)}
+const LIBF=()=>[['all','All',()=>true],['dip','DipIFR exam',s=>s.dip],...C.modules.map(m=>[m.id,m.title,s=>s.module===m.id])];
+function hiQ(t,q){const e=esc(t);if(!q)return e;const qe=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qe,'ig'),m=>`<mark class="lm">${m}</mark>`)}
+function libCard(s,snip,q){const b=best(s.id),stt=status(s.id);return `<a class="libc" href="#std-${s.id}"><span class="lc-top"><b>${esc(s.code)}</b>${s.dip?'<span class="chip s">DipIFR</span>':''}${stt==='done'?'<span class="chip g">Done</span>':''}${b!=null?`<span class="chip ${b>=70?'g':'a'}">${b}%</span>`:''}</span><span class="lc-n">${esc(s.name)}</span><span class="lc-o">${snip?'…'+hiQ(snip,q)+'…':esc(strip(s.obj))}</span></a>`}
+function libResults(){const out=$('#libres');if(!out)return;const f=(LIBF().find(x=>x[0]===libF)||LIBF()[0])[2];
+  if(libQ.trim().length>=2){const r=libSearch(libQ).filter(x=>f(x.s));out.innerHTML=r.length?`<p class="muted lcount">${r.length} standard${r.length>1?'s':''} mention “${esc(libQ.trim())}”. Best matches first.</p><div class="libg">${r.map(x=>libCard(x.s,x.snip,libQ.trim())).join('')}</div>`:'<div class="card"><h2>No standard matches</h2><p class="muted" style="margin:0">Try a shorter word, a standard number such as “16”, or a topic such as “impairment”.</p></div>';return}
+  out.innerHTML=C.modules.map((m,i)=>{const ids=m.ids.filter(id=>f(BY[id]));if(!ids.length)return '';return `<section class="libm"><h2><span class="mn">${i+1}</span>${esc(m.title)}</h2><div class="libg">${ids.map(id=>libCard(BY[id])).join('')}</div></section>`}).join('')}
+function vLibrary(){
+  $('#main').innerHTML=`${subnav('learn')}<div class="page-h"><h1>Standards library</h1><p class="muted" style="margin:6px 0 0">Every standard in one place, with full study notes: definitions, the rules in detail, common mistakes, worked examples and exam tips.</p></div>
+  <input class="in" id="libq" type="search" placeholder="Search ${STD.length} standards: a number, a name or any topic" value="${esc(libQ)}" autocomplete="off" style="margin-bottom:14px">
+  <div class="filters">${LIBF().map(([k,l,f])=>`<button data-libf="${k}" aria-pressed="${libF===k}">${esc(l)} · ${STD.filter(f).length}</button>`).join('')}</div><div id="libres"></div>`;
+  libResults()}
+function vStd(s){
+  curDoc=s.id;const x=st(s.id),r=s.ref,i=STD.indexOf(s),pv=STD[i-1],nx=STD[i+1],b=best(s.id);
+  const lq=(C.long||[]).filter(q=>q.std.includes(s.id));
+  const S=[['glance','At a glance'],['scope','Objective and scope'],['defs','Definitions'],['rules','Recognition, measurement, presentation'],['depth','In depth'],['traps','Common mistakes'],['ex','Worked example'],['tips','Exam tips'],['qs','Practice questions'],['real','In practice'],['links','Related standards'],['notes','Your notes']];
+  $('#main').innerHTML=`<div class="doc std"><div class="page-h"><span class="chip">${esc(MOD[s.module].title)}</span><h1 style="margin-top:10px">${esc(s.code)}: ${esc(s.name)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap">${s.dip?'<span class="chip s">DipIFR exam</span>':'<span class="chip">Not examined in DipIFR</span>'}${b!=null?`<span class="chip ${b>=70?'g':'a'}">Best quiz ${b}%</span>`:''}<span class="chip">${s.mins} min lesson</span></div>
+  <p class="eff"><b>Status and dates.</b> ${s.eff}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#${s.id}">${pctOf(s.id)>0?'Continue':'Start'} lesson and quiz</a><a class="btn ghost" href="#${s.id}-read">Reading view</a></div></div>
+  <nav class="stoc" aria-label="On this page"><b>On this page</b><div>${S.map(([k,l])=>`<button data-goto="sx-${k}">${l}</button>`).join('')}</div></nav>
+  <section id="sx-glance"><h2>At a glance</h2><ul class="glance">${r.at.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section id="sx-scope"><h2>Objective and scope</h2><div class="body"><p><b>Objective.</b> ${s.obj}</p>${s.scope}</div></section>
+  <section id="sx-defs"><h2>Definitions</h2><dl class="sdefs">${s.defs.map(([a,d])=>`<div><dt>${a}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
+  <section id="sx-rules"><h2>Recognition, measurement, presentation</h2><div class="rules"><div><h3>Recognition</h3><div class="body">${s.rec}</div></div><div><h3>Measurement</h3><div class="body">${s.meas}</div></div><div><h3>Presentation and disclosure</h3><div class="body">${s.pres}</div></div></div></section>
+  <section id="sx-depth"><h2>In depth</h2>${r.secs.map(z=>`<div class="deep"><h3>${z.h}</h3><div class="body">${z.b}</div></div>`).join('')}</section>
+  <section id="sx-traps"><h2>Common mistakes</h2><ul class="traps">${r.traps.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section id="sx-ex"><h2>Worked example: ${s.ex.t}</h2><div class="scen body" style="font-size:17px">${s.ex.s}</div><div class="body">${s.ex.w}</div></section>
+  <section id="sx-tips"><h2>Exam tips</h2><ul class="tiplist">${s.tips.map(t=>`<li><span>${t}</span></li>`).join('')}</ul></section>
+  <section id="sx-qs"><h2>Practice questions</h2><p class="muted">Write your answer first, then compare. Self-mark these in the <a href="#bank">Question bank</a>, or take the <a href="#${s.id}">lesson quiz</a> (${s.quiz.length} questions).</p>${s.qs.map((q,j)=>`<div class="pq"><p><b>Q${j+1}.</b> ${esc(q.q)}</p><button class="btn ghost sm" data-rv="q${j}">Show model answer</button><div class="a" id="rvq${j}" hidden>${esc(q.a)}</div></div>`).join('')}
+   ${lq.length?`<div class="card lqlink"><b>Long exam questions that use ${esc(s.code)}</b>${lq.map(q=>`<a href="#long-${q.id}">${esc(q.title)} <span class="muted">· ${q.marks} marks</span></a>`).join('')}</div>`:''}</section>
+  <section id="sx-real"><h2>In practice</h2>${s.real.map(z=>`<div class="case"><b>${z.url?z.co:'General illustration'}</b><p style="margin:0 0 8px">${z.txt}</p>${z.url?`<a href="${z.url}">Source: ${z.src}</a>`:''}</div>`).join('')}</section>
+  <section id="sx-links"><h2>Related standards</h2><div class="rel">${r.links.map(([id,why])=>`<a href="#std-${id}"><b>${esc(BY[id].code)}</b><span class="muted">${esc(BY[id].name)}</span><span>${why}</span></a>`).join('')}</div></section>
+  <section id="sx-notes"><h2>Your notes</h2><p class="muted">Shared with this standard's lesson and reading view.</p><textarea class="ta" id="rta" aria-label="Your notes for this standard" placeholder="Your own summary, mnemonics, links to your class notes…"></textarea></section>
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${pv?`<a class="btn ghost" href="#std-${pv.id}">${ic('back')} ${esc(pv.code)}</a>`:'<span></span>'}<a class="btn ghost" href="#library">All standards</a>${nx?`<a class="btn ghost" href="#std-${nx.id}">${esc(nx.code)} ${ic('fwd')}</a>`:'<span></span>'}</div></div>`;
+  $('#rta').value=x.notes||'';
+}
 
 /* ================= reading view ================= */
 function vRead(s){
   curDoc=s.id;const x=st(s.id);M.last=s.id;saveM();activity();
-  $('#main').innerHTML=`<div class="doc"><div class="page-h"><span class="chip">${esc(MOD[s.module].title)}</span><h1 style="margin-top:10px">${esc(s.name)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc(s.code)}</span>${s.dip?'<span class="chip s">DipIFR exam</span>':''}${best(s.id)!=null?`<span class="chip ${best(s.id)>=70?'g':'a'}">Best ${best(s.id)}%</span>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#${s.id}">Open interactive lesson</a><button class="btn ghost" data-edit>${editing?'Stop editing':'Edit text'}</button></div></div>
+  $('#main').innerHTML=`<div class="doc"><div class="page-h"><span class="chip">${esc(MOD[s.module].title)}</span><h1 style="margin-top:10px">${esc(s.name)}</h1><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc(s.code)}</span>${s.dip?'<span class="chip s">DipIFR exam</span>':''}${best(s.id)!=null?`<span class="chip ${best(s.id)>=70?'g':'a'}">Best ${best(s.id)}%</span>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#${s.id}">Open interactive lesson</a><a class="btn ghost" href="#std-${s.id}">Full notes</a><button class="btn ghost" data-edit>${editing?'Stop editing':'Edit text'}</button></div></div>
   ${editing?`<div class="editbar"><span>Tap any paragraph to rewrite it.</span><span style="display:flex;gap:8px"><button class="btn sm" data-saveedit>Save</button><button class="btn sm ghost" data-edit>Cancel</button>${Object.keys(x.edits).length?'<button class="btn sm ghost" data-resetedit>Restore original</button>':''}</span></div>`:''}
   <div class="fig play">${diagram(s.dg)}</div>
   ${s.lesson.map((z,i)=>`<section><h2>${z.h}</h2><div class="body hz" data-k="${i}" ${editing?'contenteditable="true"':''}>${x.edits[i]!=null?clean(x.edits[i]):z.b}</div>${z.chk?`<div class="pq"><p><b>Check yourself.</b> ${z.chk.q}</p><button class="btn ghost sm" data-rv="c${i}">Show answer</button><div class="a" id="rvc${i}" hidden>${strip(z.chk.a)}</div></div>`:''}</section>`).join('')}
@@ -982,6 +1066,8 @@ function route(){
   if(h.endsWith('-read')&&BY[base]){vRead(BY[base]);scrollTo(0,0);return}
   editing=false;if(h!=='review')rvOnly=null;
   if(h==='long'||h.startsWith('long-')){vLong(h.slice(5));scrollTo(0,0);return}
+  if(h.startsWith('std-')&&BY[h.slice(4)]){vStd(BY[h.slice(4)]);scrollTo(0,0);return}
+  if(h==='library'){vLibrary();scrollTo(0,0);return}
   if(h.startsWith('path')){vPath(h.includes('-')?h:null);if(!h.includes('-'))scrollTo(0,0);return}
   ({cards:()=>{buildDeck();vCards()},review:vReview,glossary:()=>vGlossary(''),mock:vMock,bank:vBank,guide:vGuide,me:vMe,notebook:vNotebook,bookmarks:vBookmarks,plan:vPlan,settings:vSettings,help:vHelp,sources:vSources,practice:()=>{location.replace('#cards')},exam:()=>{location.replace('#mock')}}[h]||vHome)();scrollTo(0,0);
 }
@@ -1070,6 +1156,8 @@ document.addEventListener('click',e=>{
   const rq=t.closest('[data-rvq]');if(rq){const [id,j,k]=rq.dataset.rvq.split(':');const key=id+':'+j;RV[key]=+k;const q=BY[id].quiz[+j];if(+k===q.c){const x=st(id);if(x.quiz)x.quiz.wrong=(x.quiz.wrong||[]).filter(w=>w!==+j);x.mw=(x.mw||[]).filter(w=>w!==+j);save(id);addXP(5)}vReview();delete RV[key];return}
   if(t.closest('[data-nbcopy]')){const txt=STD.filter(s=>st(s.id).hl.length||(st(s.id).notes||'').trim()).map(s=>{const x=st(s.id);return `${s.code} · ${s.name}\n${'='.repeat(30)}\n`+(x.hl.length?'Highlights:\n'+x.hl.map(h=>'• '+h.t.trim()).join('\n')+'\n':'')+((x.notes||'').trim()?'\nNotes:\n'+x.notes.trim()+'\n':'')}).join('\n\n');const b=$('#nbtxt');b.hidden=false;b.value=txt;b.select();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied. Paste it into Notes, Word or an email.'),()=>toast('Select the text below and copy it.'));return}
   if(t.closest('[data-rvall]')){rvOnly=null;vReview();return}
+  const lf=t.closest('[data-libf]');if(lf){libF=lf.dataset.libf;$$('[data-libf]').forEach(b=>b.setAttribute('aria-pressed',String(b===lf)));libResults();return}
+  const gt2=t.closest('[data-goto]');if(gt2){const el=$('#'+gt2.dataset.goto);if(el)el.scrollIntoView({behavior:M.motion?'smooth':'auto',block:'start'});return}
   const pf=t.closest('[data-pf]');if(pf){pathF=pf.dataset.pf;vPath();return}
   const gl=t.closest('[data-gl]');if(gl){e.preventDefault();const el=document.getElementById('gl-'+gl.dataset.gl);if(el)el.scrollIntoView({behavior:'smooth'});return}
   if(h==='mock'){const b=t.closest('[data-ms],[data-mn],[data-mt]');if(b){[...b.parentElement.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));return}if(t.closest('[data-startmock]')){startMock();return}}
@@ -1097,6 +1185,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='sq'){runSearch(e.target.value);return}
+  if(e.target.id==='libq'){libQ=e.target.value;clearTimeout(window.__l);window.__l=setTimeout(libResults,120);return}
   if(e.target.id==='gq'){clearTimeout(window.__g);const v=e.target.value;window.__g=setTimeout(()=>vGlossary(v),180);return}
   const lqa=e.target.dataset&&e.target.dataset.lqa;if(lqa){lqState(lqa).ans=e.target.value;saveM();return}
   const qa=e.target.dataset&&e.target.dataset.qa;if(qa){const [id,j]=qa.split(':');st(id).qa[j]=e.target.value;save(id);return}

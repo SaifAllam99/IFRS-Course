@@ -1,0 +1,142 @@
+// In-depth reference notes: module 6 (Group accounting).
+module.exports = {
+ifrs10: {
+  at: [
+    'A parent consolidates every entity it controls.',
+    'Control = power over the investee + exposure to variable returns + ability to use that power to affect the returns.',
+    'Consolidation combines 100% of the subsidiary\'s assets, liabilities, income and expenses, eliminating intra-group items in full.',
+    'Non-controlling interest (NCI) is presented in equity, separately from the parent\'s equity.',
+    'Changes in ownership without loss of control are equity transactions; loss of control gives a gain or loss in profit or loss.',
+  ],
+  secs: [
+    { h: 'Power', b: `<p>Power comes from existing <b>rights</b> that give the current ability to direct the <b>relevant activities</b> (those that significantly affect returns: selling goods, managing assets, approving budgets, appointing key management).</p><ul><li>A majority of voting rights normally gives power, unless they are not substantive.</li><li><b>De facto control</b>: a large minority holding can give power when other holdings are widely dispersed and unorganised (for example 45% with the rest spread among thousands of small shareholders).</li><li><b>Potential voting rights</b> (options, convertibles) count if they are <b>substantive</b>: the holder has the practical ability to exercise them when decisions need to be made.</li><li>Contractual arrangements can give power without voting rights (structured entities).</li><li><b>Protective rights</b> (for example a lender's veto over major asset sales) protect the holder's interest but don't give power.</li></ul>` },
+    { h: 'Returns and the link', b: `<p>Variable returns can be positive or negative: dividends, changes in value, fees, tax benefits, synergies. The investor must be able to use its power to affect them. A decision maker acting as an <b>agent</b> (for example a fund manager earning a market-rate fee, removable by investors) doesn't control; one acting as <b>principal</b> does.</p>` },
+    { h: 'Consolidation procedures', b: `<ul><li>Combine like items line by line.</li><li>Eliminate the parent's investment against its share of the subsidiary's equity at acquisition; recognise goodwill (IFRS 3).</li><li>Eliminate intra-group balances, transactions, income, expenses and dividends <b>in full</b>, and unrealised profits in assets (inventory, PPE). Losses may indicate impairment.</li><li>Use uniform accounting policies; adjust the subsidiary's figures if needed.</li><li>Reporting dates should be the same; if different, the gap can't exceed three months and significant transactions in between are adjusted.</li><li>Include the subsidiary from the date control is obtained until the date it is lost.</li></ul><p>The standard workings for a consolidated statement of financial position: group structure, net assets of the subsidiary at acquisition and at the reporting date, goodwill, NCI, and group retained earnings.</p>` },
+    { h: 'Non-controlling interest', b: `<p>NCI is equity in a subsidiary not attributable to the parent. It is presented within equity. Profit or loss and each component of OCI are attributed to the owners and to NCI, <b>even if NCI goes into deficit</b>. NCI shares in adjustments made to the subsidiary's own figures (fair value depreciation, unrealised profit where the subsidiary sold, goodwill impairment if NCI is at fair value).</p>` },
+    { h: 'Changes in ownership', b: `<p><b>Without loss of control</b> (buying more shares in a subsidiary, or selling some but keeping control): an equity transaction between owners. NCI is adjusted to reflect the change in relative interests; the difference between that adjustment and the consideration paid or received goes directly to the parent's equity. No change in goodwill, no gain or loss.</p><p><b>Loss of control</b>: derecognise the subsidiary's assets, liabilities, goodwill and NCI; recognise the consideration received and any retained interest at <b>fair value</b> (which becomes the cost of the associate or financial asset); reclassify amounts in OCI as if the assets had been disposed of (for example the translation reserve to profit or loss; revaluation surplus to retained earnings). The gain or loss goes to profit or loss.</p>` },
+    { h: 'Exemptions and investment entities', b: `<p>A parent need not present consolidated statements if it is itself a wholly owned (or partly owned, with no objection from other owners) subsidiary, its instruments aren't publicly traded, and its ultimate or an intermediate parent publishes IFRS consolidated statements. An <b>investment entity</b> (obtains funds from investors to provide investment management services, invests solely for capital appreciation or investment income, and measures performance on a fair value basis) doesn't consolidate its subsidiaries: it measures them at FVTPL, except subsidiaries providing investment-related services. Its non-investment-entity parent still consolidates everything.</p>` },
+  ],
+  traps: [
+    'Assuming less than 50% can never be control (de facto control, potential voting rights).',
+    'Eliminating only the parent\'s share of intra-group unrealised profit; IFRS 10 eliminates it in full.',
+    'Recognising a gain on selling part of a subsidiary while keeping control.',
+    'Measuring a retained interest after loss of control at its carrying amount instead of fair value.',
+    'Stopping NCI at zero when the subsidiary makes losses.',
+  ],
+  links: [['ifrs3', 'Goodwill and acquisition-date fair values.'], ['ias28', 'Associates, and what is left after losing control.'], ['ifrs12', 'Disclosure of interests in subsidiaries.'], ['ias27', 'The parent\'s separate statements.'], ['ias21', 'Foreign subsidiaries.'], ['ifrs5', 'Subsidiaries held for sale.']],
+},
+ifrs3: {
+  at: [
+    'Every business combination uses the acquisition method.',
+    'Identifiable assets acquired and liabilities assumed are measured at acquisition-date fair value.',
+    'NCI is measured at fair value or at its proportionate share of net assets (a choice for each combination).',
+    'Goodwill = consideration + NCI + fair value of any previously held interest − net identifiable assets.',
+    'Acquisition-related costs are expensed.',
+  ],
+  secs: [
+    { h: 'Is it a business?', b: `<p>A business is an integrated set of activities and assets that includes, at minimum, an <b>input</b> and a <b>substantive process</b> that together significantly contribute to the ability to create outputs (2018 amendment). An optional <b>concentration test</b>: if substantially all the fair value of the gross assets acquired is concentrated in a single asset or group of similar assets, it is not a business. An asset acquisition is accounted for at cost allocated by relative fair values, with no goodwill and no deferred tax on initial recognition.</p>` },
+    { h: 'The acquisition method', b: `<ol><li><b>Identify the acquirer</b>: the entity that obtains control (IFRS 10). In a share exchange it is usually the issuer, unless a reverse acquisition.</li><li><b>Determine the acquisition date</b>: the date control is obtained.</li><li><b>Recognise and measure</b> identifiable assets, liabilities and NCI.</li><li><b>Recognise goodwill</b> or a gain on a bargain purchase.</li></ol>` },
+    { h: 'Consideration', b: `<p>Measured at fair value at the acquisition date: cash, other assets, liabilities incurred, equity issued (at its market price at the acquisition date, not the announcement date), and <b>contingent consideration</b> at fair value. Deferred cash consideration is discounted. Acquisition-related costs (legal, due diligence, advisers) are <b>expensed</b>; costs of issuing debt or shares follow IFRS 9 / IAS 32. Payments that are really for post-combination services (for example to selling shareholders who stay as employees, forfeited if they leave) are remuneration, not consideration. Settlement of a pre-existing relationship is accounted for separately.</p>` },
+    { h: 'Identifiable assets and liabilities', b: `<p>Recognised if they meet the Conceptual Framework definitions at the acquisition date and are part of the exchange, even if the acquiree hadn't recognised them: customer relationships, brands, order backlogs, in-process research, favourable contracts. Measured at fair value, with exceptions:</p><ul><li><b>Contingent liabilities</b>: recognised if a present obligation and fair value can be measured, even if outflow not probable.</li><li>Deferred tax (IAS 12), employee benefits (IAS 19), share-based payment awards (IFRS 2), assets held for sale (IFRS 5), leases where the acquiree is lessee (IFRS 16 measurement), indemnification assets (on the same basis as the indemnified item), and reacquired rights.</li></ul><p>Not recognised: restructuring costs the acquirer plans but the acquiree wasn't obliged to pay, future operating losses, and an assembled workforce (part of goodwill).</p>` },
+    { h: 'Goodwill and bargain purchases', b: `<p>Goodwill = (consideration transferred + NCI + fair value of previously held equity interest) − net identifiable assets at fair value. With NCI at <b>fair value</b>, goodwill includes the NCI's share ("full goodwill"); with NCI at the <b>proportionate share</b>, only the parent's goodwill is recognised. Goodwill isn't amortised; it is tested for impairment every year (IAS 36). If the result is negative (a <b>bargain purchase</b>), first reassess the identification and measurement of everything, then recognise the remaining gain in profit or loss.</p>` },
+    { h: 'After the acquisition date', b: `<ul><li><b>Measurement period</b>: up to 12 months from the acquisition date. Provisional amounts are adjusted retrospectively (against goodwill) for new information about facts and circumstances that existed at the acquisition date.</li><li><b>Contingent consideration</b>: changes from events after the acquisition (meeting a profit target, share price changes) are not measurement-period adjustments. If classified as equity, not remeasured; if a liability, remeasured to fair value through profit or loss.</li><li>Contingent liabilities: the higher of the IAS 37 amount and the amount first recognised less cumulative income recognised.</li></ul>` },
+    { h: 'Step acquisitions', b: `<p>When control is achieved in stages (for example 30% held as an associate, then 40% more bought), the previously held interest is <b>remeasured to fair value</b> at the acquisition date, with the gain or loss in profit or loss (amounts in OCI are reclassified or transferred as if disposed). That fair value is included in the goodwill calculation.</p>` },
+  ],
+  traps: [
+    'Capitalising acquisition costs into goodwill.',
+    'Valuing share consideration at the announcement date price.',
+    'Recognising a provision for the acquirer\'s planned restructuring.',
+    'Adjusting goodwill for changes in contingent consideration from post-acquisition performance.',
+    'Forgetting to remeasure a previously held interest in a step acquisition.',
+    'Recognising a bargain purchase gain without reassessing the fair values first.',
+  ],
+  links: [['ifrs10', 'Control and consolidation.'], ['ias36', 'Annual goodwill impairment test.'], ['ias38', 'Intangibles recognised separately from goodwill.'], ['ias37', 'Contingent liabilities.'], ['ias12', 'Deferred tax on fair value adjustments.'], ['ifrs13', 'Fair value measurement.']],
+},
+ias28: {
+  at: [
+    'An associate is an entity over which the investor has significant influence: the power to participate in, but not control, financial and operating policy decisions.',
+    'Holding 20% or more of the voting power is presumed to give significant influence, unless clearly shown otherwise.',
+    'Associates and joint ventures are accounted for using the equity method.',
+    'The investor\'s share of unrealised profits on transactions with the associate is eliminated.',
+    'Losses stop being recognised when the investment reaches zero, unless the investor has an obligation.',
+  ],
+  secs: [
+    { h: 'Significant influence', b: `<p>Evidence: representation on the board; participation in policy-making, including dividend decisions; material transactions between investor and investee; interchange of managerial personnel; provision of essential technical information. Substantive potential voting rights are considered. Below 20% can still be significant influence (for example a board seat); above 20% may not be if the investor is shut out of decisions.</p>` },
+    { h: 'The equity method', b: `<p>Initially at <b>cost</b>. Afterwards, the carrying amount is adjusted for the investor's share of the investee's profit or loss (after adjustments for fair value depreciation and uniform policies) and OCI, less dividends received (which reduce the investment, not income), less impairment.</p><p>Any goodwill on acquisition is included in the carrying amount and not tested separately; a negative amount (investor's share of fair value exceeds cost) is included as income in the period of acquisition. The whole investment is tested for impairment under IAS 36 when there is objective evidence of impairment (the loss events listed in IAS 28); the loss isn't allocated to goodwill and can be reversed.</p><p>In the consolidated statement of financial position: <i>Investment in associate = cost + share of post-acquisition reserves − impairment</i>. In profit or loss: share of the associate's profit after tax (in the investing category under IFRS 18).</p>` },
+    { h: 'Transactions with the associate', b: `<p>Gains and losses on "upstream" (associate sells to investor) and "downstream" (investor sells to associate) transactions are recognised only to the extent of <b>unrelated investors' interests</b>: eliminate the investor's share of the unrealised profit. Downstream: reduce consolidated profit and the investment (or inventory); upstream: reduce the share of profit and the inventory held. Intra-group balances with an associate are <b>not</b> eliminated: they are shown as receivables and payables.</p>` },
+    { h: 'Losses and long-term interests', b: `<p>When the investor's share of losses equals or exceeds its interest, it stops recognising further losses, unless it has legal or constructive obligations or has made payments on the associate's behalf. The interest includes long-term interests that are in substance part of the net investment (for example long-term loans), which are first measured under IFRS 9, including expected credit losses (2017 amendment). If the associate later makes profits, recognition resumes once the unrecognised losses are covered.</p>` },
+    { h: 'Exemptions, discontinuing and changes', b: `<ul><li>Venture capital organisations, mutual funds and similar entities may measure investments in associates at FVTPL.</li><li>An investment held for sale is accounted for under IFRS 5.</li><li>If significant influence is lost, the retained interest is measured at fair value, with the gain or loss in profit or loss and OCI amounts reclassified as if disposed.</li><li>If an associate becomes a joint venture (or vice versa), the equity method continues and the interest isn't remeasured.</li><li>Use the most recent financial statements; reporting dates no more than three months apart, with adjustments for significant events.</li></ul>` },
+  ],
+  traps: [
+    'Eliminating the whole unrealised profit on transactions with an associate rather than the investor\'s share.',
+    'Eliminating balances owed to and by an associate.',
+    'Recognising dividends from an associate as income in consolidated profit or loss.',
+    'Consolidating an associate line by line.',
+    'Testing the goodwill inside an associate separately.',
+  ],
+  links: [['ifrs11', 'Joint ventures also use the equity method.'], ['ifrs10', 'Control versus significant influence.'], ['ifrs12', 'Disclosures about associates.'], ['ias36', 'Impairment of the whole investment.'], ['ifrs18', 'Share of profit goes in the investing category.']],
+},
+ifrs11: {
+  at: [
+    'A joint arrangement is one of which two or more parties have joint control.',
+    'Joint control requires the unanimous consent of the parties sharing control for decisions about relevant activities.',
+    'A joint operation gives the parties rights to the assets and obligations for the liabilities.',
+    'A joint venture gives the parties rights to the net assets.',
+    'Joint operators recognise their share of assets, liabilities, revenue and expenses; joint venturers use the equity method.',
+  ],
+  secs: [
+    { h: 'Joint control', b: `<p>Joint control is the contractually agreed sharing of control, existing only when decisions about relevant activities need the <b>unanimous consent</b> of the parties sharing control. If any combination of parties can make decisions (for example any two of three 33% holders), there is no joint control unless the contract specifies which parties must agree.</p>` },
+    { h: 'Joint operation or joint venture', b: `<ol><li>Not structured through a <b>separate vehicle</b> (for example two companies sharing a pipeline under a contract): a <b>joint operation</b>.</li><li>Through a separate vehicle: look at the <b>legal form</b>. If it doesn't separate the parties from the vehicle (for example a general partnership where the parties are liable), it is a joint operation.</li><li>Then the <b>contractual terms</b>: if the parties have rights to the assets and obligations for the liabilities, a joint operation.</li><li>Then <b>other facts and circumstances</b>: if the vehicle is designed mainly to provide output to the parties, and they are substantially the only source of cash flows settling its liabilities, it is a joint operation.</li></ol><p>Otherwise, a <b>joint venture</b>.</p>` },
+    { h: 'Accounting', b: `<p><b>Joint operator</b>: recognise its own assets and its share of jointly held assets, its liabilities and share of joint liabilities, its revenue from selling its share of output, its share of revenue from the operation's sales, and its expenses. The same applies in its separate statements. Acquiring an interest in a joint operation that is a business uses IFRS 3 principles (goodwill, fair values, costs expensed).</p><p><b>Joint venturer</b>: equity method under IAS 28 (unless exempt). A party that participates but doesn't have joint control accounts for its interest under IFRS 9, IAS 28 or, for a joint operation, its rights and obligations.</p>` },
+  ],
+  traps: ['Assuming every separate company is a joint venture without checking the contractual terms and other facts.', 'Proportionately consolidating a joint venture (not allowed since 2013).', 'Finding joint control when decisions can be made by several different combinations of parties.'],
+  links: [['ias28', 'The equity method for joint ventures.'], ['ifrs10', 'Control concepts.'], ['ifrs12', 'Disclosure of joint arrangements.'], ['ifrs3', 'Acquiring an interest in a joint operation that is a business.']],
+},
+ias27: {
+  at: [
+    'Covers separate financial statements: the parent\'s or investor\'s own statements, not the consolidated ones.',
+    'Investments in subsidiaries, associates and joint ventures are measured at cost, under IFRS 9, or using the equity method.',
+    'The same method is used for each category of investment.',
+    'Dividends from these investments are recognised in profit or loss when the right to receive them is established.',
+  ],
+  secs: [
+    { h: 'When separate statements are prepared', b: `<p>Separate financial statements are presented in addition to consolidated statements, or by an entity exempt from consolidation, usually because local law requires them (for example for distributable profits or tax). IAS 27 doesn't say which entities must prepare them.</p>` },
+    { h: 'Measurement', b: `<p>Each category (subsidiaries, associates, joint ventures) at cost, in accordance with IFRS 9, or using the equity method. Investments classified as held for sale follow IFRS 5 if at cost or equity method. Investment entities measure subsidiaries at FVTPL. Dividends are recognised in profit or loss (or in the carrying amount under the equity method) when the right is established; a large dividend may be an impairment indicator.</p>` },
+    { h: 'Group reorganisations and disclosure', b: `<p>When a new parent is put on top of a group by a share exchange with no change in substance, the new parent measures its investment at the carrying amount of its share of the equity of the original parent. Disclose that the statements are separate statements, the reason they are prepared if not required by law, a list of significant investments (name, place of business, ownership share) and the method used.</p>` },
+  ],
+  traps: ['Treating dividends from a subsidiary as intra-group items to eliminate in the parent\'s own statements; they are income there.', 'Mixing methods within one category.'],
+  links: [['ifrs10', 'Consolidated statements.'], ['ias28', 'The equity method.'], ['ifrs9', 'Measurement at fair value.'], ['ias36', 'Impairment of investments in subsidiaries at cost.']],
+},
+ifrs12: {
+  at: [
+    'Disclosure standard for interests in subsidiaries, joint arrangements, associates and unconsolidated structured entities.',
+    'Explains the significant judgements made in deciding control, joint control and significant influence.',
+    'Gives summarised financial information for subsidiaries with material NCI and for material associates and joint ventures.',
+    'Describes the risks from involvement with unconsolidated structured entities.',
+  ],
+  secs: [
+    { h: 'Significant judgements', b: `<p>Disclose judgements and assumptions in determining control, joint control or significant influence, and the type of joint arrangement. For example: why an investor with 45% controls an investee, or why one with more than 20% has no significant influence.</p>` },
+    { h: 'Subsidiaries', b: `<p>Composition of the group; for each subsidiary with <b>material NCI</b>: name, place of business, NCI share, profit allocated to NCI, accumulated NCI, dividends paid to NCI, and summarised financial information. Significant restrictions on access to or use of assets and settling liabilities; risks from consolidated structured entities; effects of changes in ownership without loss of control; gains or losses on loss of control.</p>` },
+    { h: 'Joint arrangements and associates', b: `<p>For each material one: name, nature of relationship, place of business, ownership share, measurement method, and summarised financial information (for joint ventures including cash, depreciation, interest and tax); fair value if quoted; commitments and contingent liabilities; unrecognised share of losses.</p>` },
+    { h: 'Unconsolidated structured entities', b: `<p>A structured entity is designed so that voting rights are not the dominant factor in deciding control (for example securitisation vehicles, some funds). Disclose the nature, purpose, size, activities and financing; carrying amounts of assets and liabilities relating to interests in them; maximum exposure to loss; and support provided without a contractual obligation.</p>` },
+  ],
+  traps: ['Forgetting that summarised information is required only for material NCI, associates and joint ventures.', 'Leaving out the judgement explanation where control exists below 50%.'],
+  links: [['ifrs10', 'Control.'], ['ifrs11', 'Joint arrangements.'], ['ias28', 'Associates.'], ['ifrs19', 'Reduced disclosures for eligible subsidiaries.']],
+},
+ias24: {
+  at: [
+    'Related party disclosures show that the entity\'s position and results may have been affected by related parties.',
+    'Related parties include persons with control, joint control, significant influence or key management roles, their close family, and group entities, associates and joint ventures.',
+    'Always disclose the parent and the ultimate controlling party, even if there are no transactions.',
+    'Disclose key management personnel compensation in total and by category.',
+    'Disclose related party transactions and balances, whether or not a price was charged.',
+  ],
+  secs: [
+    { h: 'Who is related: persons', b: `<p>A person or a <b>close member of that person's family</b> (children, spouse or domestic partner, their children and dependants, and others who may influence or be influenced by them) is related to the reporting entity if the person:</p><ul><li>has control or joint control of the entity;</li><li>has significant influence over the entity; or</li><li>is a member of the <b>key management personnel</b> (directors and others with authority and responsibility for planning, directing and controlling activities) of the entity or its parent.</li></ul>` },
+    { h: 'Who is related: entities', b: `<ul><li>Members of the same group (parent, subsidiaries, fellow subsidiaries).</li><li>One entity is an associate or joint venture of the other (or of a member of its group).</li><li>Both are joint ventures of the same third party; or one is a joint venture and the other an associate of the same third party.</li><li>Post-employment benefit plans for employees of the entity.</li><li>Entities controlled or jointly controlled by a related person; entities significantly influenced by, or with key management including, a person who controls the reporting entity.</li><li>An entity providing key management personnel services to the reporting entity or its parent.</li></ul><p><b>Not</b> related simply because of: a common director; two venturers sharing joint control; two associates of the same investor; providers of finance, trade unions, utilities and government departments in normal dealings; or a major customer or supplier.</p>` },
+    { h: 'What to disclose', b: `<ul><li>Name of the parent and the ultimate controlling party (and of the next most senior parent that publishes consolidated statements).</li><li><b>Key management personnel compensation</b>: short-term benefits, post-employment benefits, other long-term benefits, termination benefits and share-based payments.</li><li>For each category of related party transaction: the nature of the relationship, the amount of transactions, outstanding balances with terms and conditions (including security) and guarantees, allowances for doubtful debts, and the bad debt expense.</li><li>Transactions are disclosed even if no price is charged (for example a director using a company flat free of charge). Say they were on <b>arm's length</b> terms only if that can be substantiated.</li></ul><p>Government-related entities get a partial exemption from detailed disclosure of transactions with the government and other entities it controls.</p>` },
+  ],
+  traps: ['Omitting a transaction because it was at nil price.', 'Claiming arm\'s length terms without evidence.', 'Treating two associates of the same investor as related to each other.', 'Forgetting close family members of key management.'],
+  links: [['ifrs10', 'Group relationships.'], ['ias28', 'Associates and joint ventures as related parties.'], ['ias19', 'Compensation of key management.'], ['ethics', 'Pressure to hide related party transactions is a classic ethics scenario.']],
+},
+};
