@@ -1,21 +1,24 @@
 # IFRS Course – handover
 
 ## What this is
-A personal IFRS study app for Saif's ACCA DipIFR exam (June 2027), used on his iPad. It is a web app added
-to the Home Screen (a PWA), built the same way as Ink Notes: no outside services, works fully offline, and all
-progress is saved on the iPad only. Saif is not technical: give tap-by-tap steps and ask for screenshots of problems.
+An IFRS study app for the ACCA DipIFR exam, shared publicly: anyone with the link can open it on an iPad, phone or
+computer and add it to the Home Screen (a PWA). No outside services, works fully offline, and each person's progress
+is saved on their own device only. The owner is not technical: give tap-by-tap steps and ask for screenshots of problems.
 
-History: first built as a Claude artifact (https://claude.ai/artifact/RZ9Rg9XkbuEyqC3QatnuXe); moved to this
-repository on 14 December 2026 so it works offline on the iPad. The artifact is no longer updated.
+History: first built as a Claude artifact; moved to this repository on 14 December 2026 so it works offline.
+Shared with other people from 16 December 2026, so keep wording device-neutral and never put personal details in the app.
 
 ## Links
-- Repository: https://github.com/SaifAllam99/IFRS-Course (public; only the course is public, never Saif's progress)
+- Repository: https://github.com/SaifAllam99/IFRS-Course (public; only the course is public, never anyone's progress)
 - App address (GitHub Pages, branch `main`, folder `/ (root)`): https://saifallam99.github.io/IFRS-Course/
 - To update the app: change files, run the build and checks below, run `node scripts/stamp.mjs`, commit and push to `main`.
-  Pages redeploys in about a minute; the iPad shows "A new version of the course is ready → Update" the next time the app is opened.
+  Pages redeploys in about a minute; every device shows "A new version of the course is ready → Update" the next time the app is opened.
 
 ## Folder layout
 ```
+.nojekyll                 tells GitHub Pages to serve the files as they are
+icons/share.png           the link preview picture (Open Graph) used when the link is shared in chats
+docs/qr.png               QR code for the app address (shown in README)
 index.html                The whole app: HTML, CSS and vanilla JS in one file. No framework, no build step.
 data/course.json          Generated course data. Don't edit by hand: run the build.
 course-src/               Content source:
@@ -114,6 +117,7 @@ the network switched off, saving and reloading, backup file, sidebar and drawer 
 
 ## Things to check on the real iPad
 - Install from Safari → Share → Add to Home Screen, open once with internet, then try it in Airplane Mode.
+- On an Android phone: Chrome → ⋮ → Add to Home screen / Install app.
 - Settings → Save backup file: does the share sheet appear with "Save to Files"?
 - Progress still there after closing the app from the app switcher.
 
