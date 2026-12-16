@@ -76,12 +76,13 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .side .ssearch{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 2px 10px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--mute);font-weight:600;font-size:15px;text-align:left}
 .side .ssearch svg{width:18px;height:18px}.side .ssearch kbd{margin-left:auto;font:inherit;font-size:12px;border:1.5px solid var(--line);border-radius:6px;padding:0 6px}
 .side h4{margin:14px 10px 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.side a.si{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 10px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15.5px;color:var(--ink)}
-.side a.si svg{width:20px;height:20px;flex:none;color:var(--mute)}
-.side a.si:hover{background:var(--bg2)}
+.side a.si,.side .sbk{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 10px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15.5px;color:var(--ink)}
+.side .si svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.side .si:hover{background:var(--bg2)}
 .side a.si[aria-current=page]{background:var(--ink);color:var(--bg)}.side a.si[aria-current=page] svg{color:var(--bg)}
-.side a.si .n{margin-left:auto;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--bg2);color:var(--mute)}
-.side a.si .n.hot{background:var(--cors);color:var(--cor)}
+.side .si .n{margin-left:auto;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--bg2);color:var(--mute)}
+.side .si .n.hot{background:var(--cors);color:var(--cor)}
+.side .sbk{width:100%;border:0;background:none;font-family:inherit;cursor:pointer;margin-top:8px;text-align:left}
 .side a.si[aria-current=page] .n{background:color-mix(in srgb,var(--bg) 20%,transparent);color:var(--bg)}
 .side a.sm{min-height:38px;font-size:14.5px;font-weight:600;padding-left:12px}
 .side a.sm>span:nth-child(2){line-height:1.25;padding:6px 0}
@@ -327,7 +328,7 @@ table.wt td.r{text-align:right;white-space:nowrap}table.wt tr.b td{font-weight:8
 .lqlink{display:grid;gap:4px;margin-top:14px}.lqlink a{font-weight:600;display:flex;align-items:center;min-height:44px}
 
 .toast .ta2{margin-left:12px;border:0;background:var(--g);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px}
-.bkbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ambs);border:2px solid color-mix(in srgb,var(--amb) 40%,transparent);border-radius:18px;padding:14px 18px;margin:0 0 18px}.bkbar p{margin:0;flex:1 1 260px;font-size:15px}
+.bkbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ambs);border:2px solid color-mix(in srgb,var(--amb) 40%,transparent);border-radius:18px;padding:14px 18px;margin:0 0 18px}.bkbar p{margin:0;flex:1 1 260px;font-size:15px}.bkbar>svg{width:26px;height:26px;flex:none;color:#b57700}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;z-index:95;animation:pop .25s both;max-width:90vw}
 .toast.badge{background:var(--amb);color:#2a1c00}
 </style>
@@ -536,7 +537,7 @@ const blank=()=>({status:'new',pos:0,max:0,checks:{},quiz:null,hl:[],notes:'',ed
 const st=id=>S[id]||(S[id]=blank());
 let db=null,uid=null;const tm={},busy={},again={};
 /* Saving: everything lives on this device, in IndexedDB (main copy) and localStorage (second copy). */
-const APP_VERSION='2026-12-16 · f090214ac6';
+const APP_VERSION='2026-12-16 · a1414f70d8';
 const IDB={db:null,
   open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open('ifrs-course',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}}))},
   async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},
@@ -555,7 +556,10 @@ async function loadState(){const [a,b]=await Promise.all([IDB.get('state'),Promi
   const v=a&&b?((b.t||0)>(a.t||0)?b:a):(a||b);adopt(v);for(const k in S)if(S[k].status==='studying')S[k].status='progress'}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)writeNow()});
 window.addEventListener('pagehide',()=>{if(saveT)writeNow()});
-function backupFile(){M.lastBackup=ymd(new Date());saveM();const name='IFRS-backup-'+ymd(new Date())+'.json';const blob=new Blob([JSON.stringify({app:'ifrs-course',...snapshot()})],{type:'application/json'});
+const bkSig=()=>xpTotal()+'|'+STD.reduce((a,s)=>{const x=S[s.id];return a+(x?((x.notes||'').length+'.'+(x.hl||[]).length+'.'+Object.keys(x.edits||{}).length+','):'')},'')+'|'+JSON.stringify(M.lq||{}).length;
+const bkDue=()=>xpTotal()>=30&&bkSig()!==M.bkSig&&M.lastBackup!==T0()&&M.bkSnooze!==T0();
+const BKNAME='IFRS-Course-backup.json';
+function backupFile(){M.lastBackup=ymd(new Date());M.bkSig=bkSig();saveM();renderSide();$$('.bkbar').forEach(x=>x.remove());const name=BKNAME;const blob=new Blob([JSON.stringify({app:'ifrs-course',...snapshot()})],{type:'application/json'});
   const file=new File([blob],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(()=>toast('Backup saved.'),e=>{if(!(e&&e.name==='AbortError'))dl()})}else dl();
   function dl(){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000);toast('Backup file downloaded.')}}
@@ -637,7 +641,7 @@ function renderSide(h){h=h??(location.hash.slice(1)||'home');const el=$('#side')
   ${C.modules.map((m,i)=>{const d=m.ids.filter(id=>status(id)==='done').length;return `<a class="si sm ${d===m.ids.length?'done':''}" href="#path-${m.id}" ${curMod===m.id?'aria-current="page"':''}><span class="mn">${i+1}</span><span>${esc(m.title)}</span><span class="n">${d}/${m.ids.length}</span></a>`}).join('')}
   <h4>Practice</h4>${it('cards','cards','Flashcards',due,0)}${it('review','review','Mistakes',mist,1)}${it('glossary','book','Glossary')}
   <h4>Exam</h4>${it('mock','exam','Mock exam')}<a class="si" href="#long" ${h==='long'||h.startsWith('long-')?'aria-current="page"':''}>${ic('long')}<span>Long questions</span></a>${it('bank','pen','Question bank')}${it('guide','compass','Exam guide')}
-  <h4>Me</h4>${it('me','trophy','Progress')}${it('notebook','note','Notebook')}${it('bookmarks','bm','Bookmarks')}${it('plan','cal','Study plan')}${it('settings','gear','Settings')}${it('help','help','Help')}`;
+  <h4>Me</h4>${it('me','trophy','Progress')}${it('notebook','note','Notebook')}${it('bookmarks','bm','Bookmarks')}${it('plan','cal','Study plan')}${it('settings','gear','Settings')}${it('help','help','Help')}<button class="si sbk" data-export>${ic('cards')}<span>Save backup</span>${bkDue()?'<span class="n hot">new</span>':''}</button>`;
 }
 function sideOpen(o){const el=$('#side');if(!el)return;if(innerWidth>=1000)o=false;el.classList.toggle('open',o);$('#sideBg').hidden=!o;if(o){const f=el.querySelector('[aria-current=page]')||el.querySelector('a');f&&f.focus({preventScroll:true})}}
 const subnav=sec=>`<nav class="sub">${SUBS[sec].map(([k,l])=>`<a href="#${k}" ${location.hash.slice(1)===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
@@ -662,8 +666,8 @@ function vHome(){
   const hr=new Date().getHours();const xt=xpToday(),gp=Math.min(100,Math.round(xt/M.goal*100));
   const G=p=>{const a=Math.PI*(1-p/100),x=130+110*Math.cos(a),y=130-110*Math.sin(a);return `<svg class="gauge" viewBox="0 0 260 150"><path d="M20 130A110 110 0 0 1 240 130" fill="none" stroke="var(--line)" stroke-width="20" stroke-linecap="round"/>${p>0?`<path d="M20 130A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${p>=70?'var(--g)':p>=40?'var(--amb)':'var(--cor)'}" stroke-width="20" stroke-linecap="round"/>`:''}<text x="130" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="var(--ink)">${p}%</text><text x="130" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mute)">exam readiness</text></svg>`};
   const mi=cur?modIdx(cur.module):0;
-  const lb=M.lastBackup?Math.round((today()-parseD(M.lastBackup))/864e5):null,snz=M.bkSnooze&&Math.round((today()-parseD(M.bkSnooze))/864e5)<3;
-  const bk=xpTotal()>=100&&!snz&&(lb==null||lb>=7)?`<div class="bkbar" role="note">${ic('cards')}<p><b>Back up your progress.</b> ${lb==null?'You haven\'t saved a backup yet.':'Your last backup was '+lb+' days ago.'} It takes a few seconds and protects your work if the app is ever deleted.</p><button class="btn sm" data-export>Save backup</button><button class="btn ghost sm" data-bklater>Later</button></div>`:'';
+  const lb=M.lastBackup?Math.round((today()-parseD(M.lastBackup))/864e5):null;
+  const bk=bkDue()?`<div class="bkbar" role="note">${ic('cards')}<p><b>Save today's progress to your backup.</b> ${lb==null?'You haven\'t saved a backup yet.':lb===1?'Your backup file is from yesterday.':'Your backup file is '+lb+' days old.'} Tap Save backup, then Save to Files: it replaces the old file in the same folder.</p><button class="btn sm" data-export>Save backup</button><button class="btn ghost sm" data-bklater>Later</button></div>`:'';
   $('#main').innerHTML=bk+`<div class="hello"><h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}</h1><span class="chip a">${ic('bolt').replace('<svg','<svg width="16" height="16"')} ${xt} / ${M.goal} XP today</span></div>
   <section class="grid home">
    <div class="card hero s8">${cur?`<div class="txt"><span class="chip g">${label} · ${esc(cur.code)}</span><h3>${esc(cur.name)}</h3><p class="muted" style="margin:0">${esc(MOD[cur.module].title)} · ${estMin(cur)} min</p><div class="pbar"><i style="width:${pctOf(cur.id)}%"></i></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#${cur.id}">${pctOf(cur.id)>0&&status(cur.id)!=='done'?'Continue lesson':'Start lesson'}</a><a class="btn ghost" href="#path-${cur.module}">Course map</a></div></div><div class="cover" style="--mc:${MCOL[mi]}"><div><span class="cv-k">Module ${mi+1} · Lesson ${STD.indexOf(cur)+1} of ${STD.length}</span><span class="cv-c">${esc(cur.code)}</span><span class="cv-s">${screens(cur).length} screens · ${cur.quiz.length} quiz questions · 1 diagram</span></div></div>`:'<div class="txt"><h3>Course complete</h3><p class="muted">Every lesson is finished. Keep revising with mock exams and flashcards.</p></div>'}</div>
@@ -1045,7 +1049,7 @@ function vSettings(){
    <div class="fld"><span>Read-aloud speed</span>${segb('vrate',[[0.85,'Slower'],[1,'Normal'],[1.15,'Faster']],M.rate||1)}</div>
    <div class="fld"><label for="exd">Exam date</label><input type="date" id="exd" value="${M.exam}"></div>
    <a class="btn ghost sm" href="#plan">Edit study plan</a></div>
-  <div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Your progress saves automatically on this device, and the course works without internet. Deleting the app from the Home Screen deletes your progress, so save a backup file to the Files app or iCloud Drive now and then. Last backup: <b>${M.lastBackup?dl(parseD(M.lastBackup))+' '+parseD(M.lastBackup).getFullYear():'never'}</b>.</p><p class="muted" id="stinfo" style="font-size:14px"></p>
+  <div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Your progress saves automatically inside the app on this device. iPadOS doesn't let web apps write to a Files folder by themselves, so the backup file is saved with one tap: <b>Save backup</b> → <b>Save to Files</b> → pick your folder (Files remembers it) → <b>Save</b> → <b>Replace</b>. The file is always called <b>IFRS-Course-backup.json</b>, so it replaces the old one in the same folder. Home and the menu remind you on any day you've studied and haven't saved yet. Last backup: <b>${M.lastBackup?dl(parseD(M.lastBackup))+' '+parseD(M.lastBackup).getFullYear():'never'}</b>.</p><p class="muted" id="stinfo" style="font-size:14px"></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-export>Save backup file</button><button class="btn ghost sm" data-import>Restore from file</button><input type="file" id="bkf" accept=".json,application/json,text/plain" hidden></div>
    <p class="muted" style="font-size:13px;margin:14px 0 0">App version ${esc(APP_VERSION)}</p></div>
   <div class="card"><h2>Reset</h2><p class="muted" style="margin-top:0">Clear all progress, scores, notes, highlights and settings. This can't be undone unless you've saved a backup.</p><button class="btn cor sm" data-reset>Reset all progress</button></div></div>`;storageInfo().then(t=>{const e=$('#stinfo');if(e)e.textContent=t})}
@@ -1100,6 +1104,8 @@ document.addEventListener('click',e=>{
   const lqa=t.closest('[data-lqall]');if(lqa){const id=lqa.dataset.lqall;const q=C.long.find(z=>z.id===id);lqState(id).shown=q.steps.length;saveM();vLong(id);const w=$('#lqw');if(w)w.scrollIntoView({block:'start'});return}
   const lqg=t.closest('[data-lqg]');if(lqg){const [id,i,v]=lqg.dataset.lqg.split(':');const x=lqState(id);const first=!x.g[i];x.g[i]=v;saveM();if(first)addXP(5);[...lqg.parentElement.children].forEach(c=>c.setAttribute('aria-pressed',String(c===lqg)));const q=C.long.find(z=>z.id===id);if(x.shown>=q.steps.length&&Object.keys(x.g).length===q.steps.length){const y=scrollY;vLong(id);scrollTo(0,y)}return}
   const lqr=t.closest('[data-lqreset]');if(lqr){const id=lqr.dataset.lqreset;confirmSheet('Start this question again?','Your answer and marks for this question will be cleared.','Start again',()=>{M.lq[id]={ans:'',shown:0,g:{}};saveM();vLong(id);scrollTo(0,0)});return}
+  if(t.closest('[data-export]')){sideOpen(false);backupFile();return}
+  if(t.closest('[data-bklater]')){M.bkSnooze=T0();saveM();t.closest('.bkbar').remove();renderSide();return}
   if(t.closest('[data-menu]')){sideOpen(!$('#side').classList.contains('open'));return}
   if(t.id==='sideBg'){sideOpen(false);return}
   if(t.closest('[data-sidesearch]')){sideOpen(false);searchSheet();return}
@@ -1188,9 +1194,7 @@ document.addEventListener('click',e=>{
     const np=t.closest('[data-newper]');if(np){M.newPer=+np.dataset.newper;saveM();vSettings();return}
     const rt=t.closest('[data-vrate]');if(rt){M.rate=+rt.dataset.vrate;saveM();vSettings();if(canSpeak)speak('This is the reading speed.');return}
     const go2=t.closest('[data-goal]');if(go2){M.goal=+go2.dataset.goal;saveM();renderPills();vSettings();return}
-    if(t.closest('[data-export]')){backupFile();return}
     if(t.closest('[data-import]')){const f=$('#bkf');f.value='';f.onchange=async()=>{const x=f.files&&f.files[0];if(x)restoreFrom(await x.text())};f.click();return}
-    if(t.closest('[data-bklater]')){M.bkSnooze=ymd(new Date());saveM();t.closest('.bkbar').remove();return}
     if(t.closest('[data-reset]')){confirmSheet('Reset all progress?','Scores, notes, highlights, flashcard history and settings will be cleared.','Reset',()=>{for(const k of Object.keys(S)){S[k]=blank()}M=Object.assign(M0(),{onboarded:true});writeNow();applyPrefs();renderPills();toast('Progress reset.');location.hash='#home';route()});return}
   }
 });

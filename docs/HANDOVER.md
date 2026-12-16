@@ -88,8 +88,12 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
 - **Saving:** `save()` writes the whole `{S, M}` snapshot to IndexedDB (database `ifrs-course`, store `kv`, key `state`)
   400 ms after a change, and straight away when the app goes to the background. A second copy goes to localStorage
   (`ifrs-course-v3`). On start the newer of the two is used. `navigator.storage.persist()` is requested.
-- **Backup:** Settings → Save backup file (share sheet → Save to Files) and Restore from file. Home shows a reminder
-  when there is progress and no backup for 7 days ("Later" hides it for 3 days).
+- **Backup:** iPadOS Safari has no File System Access API, so a web app can't write to a Files folder by itself;
+  saving the file always needs one tap. `backupFile()` shares a file with a fixed name, `IFRS-Course-backup.json`,
+  so Save to Files offers "Replace" and one up-to-date file stays in the user's chosen folder. Buttons: Settings,
+  the Home reminder and "Save backup" at the bottom of the sidebar (all `data-export`, handled globally).
+  `bkDue()`: shown on any day with new progress since the last backup (`bkSig()` = XP, notes, highlights, edits,
+  long-question answers) and no backup saved yet that day; "Later" (`M.bkSnooze`) hides it until tomorrow.
 - **Updates:** `sw.js` caches every file (cache-first). A new `VERSION` (from stamp.mjs) makes iPads download the new
   files; the app then shows an Update button. Settings shows the app version.
 - **Tutor:** "Ask your tutor" needs Claude (`window.claude`), so it is hidden in this version (`html.noclaude`).
