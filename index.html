@@ -307,7 +307,7 @@ mark.lm{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .rel a:hover{border-color:var(--sky)}.rel a b{font-size:17px}
 .stoc ol{margin:12px 0 0;padding:10px 0 0 22px;border-top:2px solid var(--line);columns:2 260px;column-gap:20px;font-size:14.5px}.stoc ol li{break-inside:avoid}
 .stoc ol button{background:none;padding:4px 2px;min-height:36px;text-align:left;font-weight:500;color:var(--sky)}.stoc ol button:hover{background:none;text-decoration:underline}
-.deep{scroll-margin-top:90px}
+.deep{scroll-margin-top:90px}.std .body{overflow-x:auto}
 .case2{border:2px solid var(--line);border-radius:20px;padding:4px 20px 12px;margin-bottom:18px;background:var(--card);scroll-margin-top:90px}
 .case2 h3{display:flex;gap:10px;align-items:center;font-size:19px;margin:16px 0 10px}.case2 .an{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--skys);color:var(--sky);font-size:14px}
 .case2 .facts{background:var(--ambs);border-radius:14px;padding:2px 16px;margin-bottom:10px}
@@ -528,7 +528,7 @@ const blank=()=>({status:'new',pos:0,max:0,checks:{},quiz:null,hl:[],notes:'',ed
 const st=id=>S[id]||(S[id]=blank());
 let db=null,uid=null;const tm={},busy={},again={};
 /* Saving: everything lives on this device, in IndexedDB (main copy) and localStorage (second copy). */
-const APP_VERSION='2026-12-16 · 7e5607b0b3';
+const APP_VERSION='2026-12-16 · fdf065b7dd';
 const IDB={db:null,
   open(){return this.p||(this.p=new Promise(res=>{try{const r=indexedDB.open('ifrs-course',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}}))},
   async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result??null);q.onerror=()=>res(null)}catch(e){res(null)}})},

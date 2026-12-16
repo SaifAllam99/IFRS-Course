@@ -21,7 +21,9 @@ data/course.json          Generated course data. Don't edit by hand: run the bui
 course-src/               Content source:
   src/*.js                  base content for the 49 standards (framework, assets, liabilities, instruments, groups)
   lessons/l1.js … l8.js     one lesson per standard, in the teacher's voice; diagrams.js; quizfix.js
-  ref/ref1.js … ref7.js     in-depth notes for the Standards library, one entry per standard
+  ref/ref1.js … ref7.js     Standards library: overview points, the requirements in depth, common mistakes, related standards
+  lib/lib1.js … lib7.js     Standards library: extra requirement sections and worked applications with journal entries;
+                            lib/h.js has the je() and t() table helpers (je() refuses a journal that doesn't balance)
   long.js                   DipIFR Question 1 style long questions with step-by-step workings
   buildcourse.js            merges everything into data/course.json, with checks
 sw.js                     Offline copy of the app (service worker). Its file list must include every file the app loads.
@@ -71,10 +73,11 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
   (All, DipIFR exam, each module) and a search box. `libSearch(q)` ranks matches: the code ("16", "ias 36") first,
   then definition terms, section headings, then any text in the notes and lesson. Also used by the main Search
   (group "Standards library"). Reached from the sidebar (Learn), the Learn sub-tabs and the reading view ("Full notes").
-- **Standard page** (`#std-<id>`, `vStd`): header with dates/status, "On this page" buttons, then At a glance, Objective
-  and scope, Definitions, Recognition/measurement/presentation, In depth, Common mistakes, Worked example, Exam tips,
-  Practice questions (with links to long questions that use the standard), In practice, Related standards, Your notes
-  (the same notes as the lesson). Content comes from the base course data plus `s.ref`.
+- **Standard page** (`#std-<id>`, `vStd`): a pure reference page, deliberately different from the course (the user
+  asked for no questions, quizzes, exam tips or lesson links there). Header with syllabus tag and dates, "On this page"
+  buttons and a numbered list of every requirement and application, then Overview, Objective and scope, Definitions,
+  The requirements in full (`ref.secs` + `ref.more`), How it's applied (`ref.apply`: facts, steps, journal entries),
+  Points often got wrong, Related standards, Your notes (shared with the lesson). Data: `s.ref` built from ref/ and lib/.
 - **Long questions** (`vLong`): scenario, requirements, an answer box, then the workings revealed one step at a time;
   each step is self-marked (Got it = full marks, Partly = half, Missed = 0). State in `M.lq[id] = {ans, shown, g}`.
 - **State:** each standard has `S[id]` from `blank()`; app-wide data is `M` from `M0()` (days, plan, xp by date, goal,
@@ -92,8 +95,9 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
   mock +10 per correct answer, bank question +8, long-question step +5).
 
 ## Content rules
-- Library notes (`course-src/ref/refN.js`): `id: {at:[...], secs:[{h, b(html)}], traps:[...], links:[[id,'why'],...]}`.
-  The build fails if a standard has no entry or a link points to an unknown id. IFRS 20 (May 2026) and the
+- Library notes (`course-src/ref/refN.js`): `id: {at:[...], secs:[{h, b(html)}], traps:[...], links:[[id,'why'],...]}`;
+  library additions (`course-src/lib/libN.js`): `id: {more:[{h,b}], apply:[{t, s(facts html), w(working html)}]}`.
+  The build fails if a standard has no entry in either, a link points to an unknown id, or a journal doesn't balance. IFRS 20 (May 2026) and the
   IFRS for SMEs third edition are new: keep their notes general and check them against the final texts.
 - Write in your own words; don't copy text from sources.
 - Keep worked-example and long-question arithmetic exact; run `python3 scripts/check-long.py` after any change

@@ -1,6 +1,6 @@
 // Keeps a copy of the whole course on the device so it opens without internet.
 // Run `node scripts/stamp.mjs` before every publish so iPads pick up the new version.
-const VERSION = '7e5607b0b3';
+const VERSION = 'fdf065b7dd';
 const CACHE = 'ifrs-course-' + VERSION;
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'data/course.json', 'vendor/purify.min.js',
