@@ -101,6 +101,18 @@ Specialist standards (IFRS 17, IAS 26, IFRS 14, IFRS 20).
   new cards per day; read aloud with `speechSynthesis`; XP (screen +2, check +5, quiz +10/+2, lesson +50, card +3,
   mock +10 per correct answer, bank question +8, long-question step +5).
 
+## The Claude copy (optional)
+
+The owner can also keep a copy of the app as a Claude artifact. `python3 scripts/claude-build.py` writes it to `claude-build/` (git-ignored) from `index.html` and `data/course.json`:
+
+- no service worker, install tags or Web Share (a Claude page can't use them);
+- progress is saved in the artifact's database, one document per standard plus `meta`, under `data/users/<viewer id>/`, the same layout as the first Claude version, so old progress loads;
+- the route `#settings` is renamed `#prefs` (Claude reserves `#settings`);
+- the backup file goes out through Claude's downloads feature, with no daily reminder;
+- fonts and DOMPurify load from Google Fonts and jsDelivr.
+
+The artifact declares `db`, `user`, `sample` (the tutor) and `downloads`. Upload `claude-build/index.html` and `claude-build/data/course.json` to the artifact after a content change.
+
 ## Content rules
 - Library notes (`course-src/ref/refN.js`): `id: {at:[...], secs:[{h, b(html)}], traps:[...], links:[[id,'why'],...]}`;
   library additions (`course-src/lib/libN.js`): `id: {more:[{h,b}], apply:[{t, s(facts html), w(working html)}]}`.

@@ -5,3 +5,4 @@ node_modules/
 *.png
 !icons/*.png
 !docs/qr.png
+claude-build/
